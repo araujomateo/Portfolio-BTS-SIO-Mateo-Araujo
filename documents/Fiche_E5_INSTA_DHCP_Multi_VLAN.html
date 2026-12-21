@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiche de réalisation E5 — Déploiement DHCP multi-VLAN | Mateo Araujo</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --bg: #f8fafc;
+      --accent: #0369a1;
+      --accent-soft: #e0f2fe;
+      --emerald: #047857;
+      --emerald-soft: #d1fae5;
+      --code-bg: #0f172a;
+      --code-ink: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: #e2e8f0;
+      line-height: 1.5;
+    }
+    .toolbar {
+      max-width: 900px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toolbar a, .toolbar button {
+      border: 1px solid #0284c7;
+      background: #0284c7;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+    }
+    .toolbar a.ghost {
+      background: #fff;
+      color: #0f172a;
+      border-color: #94a3b8;
+    }
+    .sheet {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 36px 42px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+    }
+    .doc-header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .doc-header h1 {
+      margin: 4px 0 6px;
+      font-size: 1.55rem;
+      line-height: 1.2;
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .meta-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      min-width: 240px;
+    }
+    .meta-box div { margin: 2px 0; }
+    h2 {
+      font-size: 1.12rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 5px;
+      margin: 24px 0 10px;
+    }
+    h3 {
+      font-size: 0.96rem;
+      margin: 14px 0 6px;
+    }
+    p, li { font-size: 0.92rem; }
+    ul { margin: 6px 0 10px; padding-left: 20px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 0.84rem;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg);
+      font-weight: 700;
+      color: #1e293b;
+    }
+    code {
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-size: 0.86em;
+      background: var(--accent-soft);
+      color: #0c4a6e;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      overflow-x: auto;
+      margin: 8px 0 12px;
+    }
+    .diagram-box {
+      background: #0b1120;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0;
+    }
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: var(--bg);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88rem;
+      margin: 10px 0;
+    }
+    .callout.ok {
+      border-left-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+    .cols-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .cols-3 pre { margin: 4px 0; font-size: 0.71rem; }
+    .footer-sign {
+      margin-top: 26px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    @media (max-width: 720px) {
+      body { padding: 10px; }
+      .sheet { padding: 20px; }
+      .grid-2, .cols-3 { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .sheet {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        max-width: none;
+      }
+      pre, .diagram-box, th, .callout {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      h2 { break-after: avoid; }
+      .diagram-box, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="ghost" href="../index.html#epreuve-e5">← Retour au portfolio</a>
+    <button type="button" onclick="window.print()">Imprimer / Enregistrer en PDF</button>
+  </div>
+
+  <article class="sheet">
+    <header class="doc-header">
+      <div>
+        <div class="eyebrow">BTS SIO option SISR · Épreuve E5 (BTS Blanc)</div>
+        <h1>Déploiement d'un serveur DHCP centralisé<br/>en architecture multi-VLAN (Switchs L3)</h1>
+        <div style="font-size:0.88rem;color:var(--muted);">Maquette de référence : <code>E5_INSTA_DHCP_Multi_VLAN_L3.pkt</code> · Cisco Packet Tracer 9.0.1</div>
+      </div>
+      <div class="meta-box">
+        <div><strong>Candidat :</strong> Mateo Araujo</div>
+        <div><strong>Formation :</strong> BTS SIO – SISR</div>
+        <div><strong>Établissement :</strong> INSTA CFA Paris</div>
+        <div><strong>Date :</strong> Décembre 2026</div>
+        <div><strong>Support :</strong> Simulation Packet Tracer</div>
+      </div>
+    </header>
+
+    <h2>1. Contexte et problématique</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Organisation (contexte fictif)</h3>
+        <p><strong>« INSTA »</strong>, PME de bureau d'études de 25 salariés (22 postes Windows 11, 1 serveur Windows Server 2022) répartis en trois services métier nécessitant une segmentation logique.</p>
+        <h3>Existant et limites</h3>
+        <ul>
+          <li>Adressage IP saisi manuellement sur chaque poste.</li>
+          <li>Conflits d'adresses IP fréquents et erreurs de passerelle / DNS.</li>
+          <li>Perte de temps à chaque arrivée de nouveau poste ou portable.</li>
+          <li>Aucune segmentation réseau ni visibilité centralisée des baux.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Mission confiée</h3>
+        <p>Mettre en place un <strong>service DHCP centralisé unique</strong> capable de distribuer automatiquement la configuration IPv4 à l'ensemble des VLANs distants grâce au mécanisme de <strong>relais DHCP (<code>ip helper-address</code>)</strong> et au routage inter-VLAN sur commutateurs de niveau 3.</p>
+        <h3>Contraintes retenues</h3>
+        <ul>
+          <li>Budget nul : réutilisation du serveur déjà présent dans le VLAN 10.</li>
+          <li>Adresse IP fixe pour le serveur DHCP (<code>192.168.10.10/24</code>).</li>
+          <li>Un seul serveur DHCP autorisé pour l'ensemble du réseau.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>2. Architecture réseau retenue (maquette <code>E5_INSTA_DHCP_Multi_VLAN_L3.pkt</code>)</h2>
+    <p>L'architecture repose sur <strong>trois commutateurs multicouches (Switchs L3)</strong> avec routage IP activé (<code>ip routing</code>), interconnectés par des liens point-à-point <code>/30</code> en <strong>RIPv2</strong>. Le serveur DHCP unique est hébergé dans le <strong>VLAN 10</strong> ; les requêtes broadcast DHCP des VLANs 11 et 12 sont relayées en unicast par leurs SVI respectives via <code>ip helper-address 192.168.10.10</code>.</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 760 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture E5 E5_INSTA_DHCP_Multi_VLAN_L3.pkt">
+        <!-- Liens -->
+        <line x1="88" y1="100" x2="225" y2="100" stroke="#10b981" stroke-width="2.4" />
+        <line x1="225" y1="100" x2="225" y2="170" stroke="#64748b" stroke-width="2" />
+        <line x1="225" y1="100" x2="430" y2="100" stroke="#22d3ee" stroke-width="2.6" />
+        <line x1="430" y1="100" x2="430" y2="170" stroke="#64748b" stroke-width="2" />
+        <line x1="430" y1="100" x2="635" y2="100" stroke="#22d3ee" stroke-width="2.6" />
+        <line x1="635" y1="100" x2="635" y2="170" stroke="#64748b" stroke-width="2" />
+
+        <!-- Points verts façon Packet Tracer -->
+        <circle cx="118" cy="100" r="3.4" fill="#10b981" />
+        <circle cx="196" cy="100" r="3.4" fill="#10b981" />
+        <circle cx="255" cy="100" r="3.4" fill="#10b981" />
+        <circle cx="400" cy="100" r="3.4" fill="#10b981" />
+        <circle cx="460" cy="100" r="3.4" fill="#10b981" />
+        <circle cx="605" cy="100" r="3.4" fill="#10b981" />
+
+        <!-- Labels liens /30 -->
+        <rect x="275" y="70" width="106" height="20" rx="4" fill="#0f172a" stroke="#22d3ee" stroke-width="1"/>
+        <text x="328" y="83" text-anchor="middle" font-size="9.5" font-family="Consolas, monospace" fill="#67e8f9">172.16.0.252/30</text>
+        <text x="260" y="116" font-size="8.5" font-family="Consolas, monospace" fill="#94a3b8">.254</text>
+        <text x="380" y="116" font-size="8.5" font-family="Consolas, monospace" fill="#94a3b8">.253</text>
+
+        <rect x="479" y="70" width="110" height="20" rx="4" fill="#0f172a" stroke="#22d3ee" stroke-width="1"/>
+        <text x="534" y="83" text-anchor="middle" font-size="9.5" font-family="Consolas, monospace" fill="#67e8f9">172.16.10.252/30</text>
+        <text x="464" y="116" font-size="8.5" font-family="Consolas, monospace" fill="#94a3b8">.253</text>
+        <text x="585" y="116" font-size="8.5" font-family="Consolas, monospace" fill="#94a3b8">.254</text>
+
+        <text x="155" y="90" text-anchor="middle" font-size="8.5" font-family="Consolas, monospace" fill="#6ee7b7">Fa0/1–5</text>
+
+        <!-- Serveur DHCP -->
+        <rect x="64" y="72" width="46" height="56" rx="6" fill="#0d2e29" stroke="#10b981" stroke-width="2"/>
+        <line x1="74" y1="86" x2="100" y2="86" stroke="#6ee7b7" stroke-width="2"/>
+        <line x1="74" y1="95" x2="100" y2="95" stroke="#6ee7b7" stroke-width="2"/>
+        <circle cx="96" cy="116" r="3" fill="#34d399"/>
+        <text x="87" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#e2e8f0">Serveur DHCP</text>
+        <text x="87" y="160" text-anchor="middle" font-size="9.5" font-family="Consolas, monospace" fill="#6ee7b7">192.168.10.10</text>
+
+        <!-- sw0 L3 -->
+        <rect x="196" y="76" width="58" height="48" rx="7" fill="#102a43" stroke="#38bdf8" stroke-width="2.2"/>
+        <circle cx="225" cy="100" r="11" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+        <path d="M209 100 h32 M225 84 v32" stroke="#7dd3fc" stroke-width="1.3"/>
+        <text x="225" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#e2e8f0">sw0 L3</text>
+        <text x="225" y="67" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#93c5fd">RIPv2 · ip routing</text>
+
+        <!-- sw1 L3 -->
+        <rect x="401" y="76" width="58" height="48" rx="7" fill="#102a43" stroke="#38bdf8" stroke-width="2.2"/>
+        <circle cx="430" cy="100" r="11" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+        <path d="M414 100 h32 M430 84 v32" stroke="#7dd3fc" stroke-width="1.3"/>
+        <text x="430" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#e2e8f0">sw1 L3</text>
+        <text x="430" y="67" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#fbbf24">ip helper → .10.10</text>
+
+        <!-- sw2 L3 -->
+        <rect x="606" y="76" width="58" height="48" rx="7" fill="#102a43" stroke="#38bdf8" stroke-width="2.2"/>
+        <circle cx="635" cy="100" r="11" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+        <path d="M619 100 h32 M635 84 v32" stroke="#7dd3fc" stroke-width="1.3"/>
+        <text x="635" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#e2e8f0">sw2 L3</text>
+        <text x="635" y="67" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#fbbf24">ip helper → .10.10</text>
+
+        <!-- VLAN clients -->
+        <rect x="165" y="166" width="120" height="42" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1.4"/>
+        <text x="225" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e2e8f0">VLAN 10 · Serveurs</text>
+        <text x="225" y="199" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#cbd5e1">192.168.10.0/24</text>
+
+        <rect x="370" y="166" width="120" height="42" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1.4"/>
+        <text x="430" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e2e8f0">VLAN 11 · Études</text>
+        <text x="430" y="199" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#cbd5e1">192.168.11.0/24</text>
+
+        <rect x="575" y="166" width="120" height="42" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1.4"/>
+        <text x="635" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e2e8f0">VLAN 12 · Support</text>
+        <text x="635" y="199" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#cbd5e1">192.168.12.0/24</text>
+      </svg>
+    </div>
+
+    <h2>3. Plan d'adressage cohérent</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Segment / Lien</th>
+          <th>Réseau / Masque</th>
+          <th>Passerelle (SVI)</th>
+          <th>Étendue DHCP recommandée</th>
+          <th>Options / Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>VLAN 10</strong> (Serveurs &amp; Admin)</td>
+          <td><code>192.168.10.0/24</code></td>
+          <td><code>192.168.10.254</code> (sw0 L3)</td>
+          <td><code>.100</code> à <code>.200</code></td>
+          <td>Serveur DHCP fixe : <code>192.168.10.10</code> (DNS cible idem)</td>
+        </tr>
+        <tr>
+          <td><strong>VLAN 11</strong> (Bureau d'études)</td>
+          <td><code>192.168.11.0/24</code></td>
+          <td><code>192.168.11.254</code> (sw1 L3)</td>
+          <td><code>.100</code> à <code>.200</code></td>
+          <td><code>ip helper-address 192.168.10.10</code></td>
+        </tr>
+        <tr>
+          <td><strong>VLAN 12</strong> (Support / Commercial)</td>
+          <td><code>192.168.12.0/24</code></td>
+          <td><code>192.168.12.254</code> (sw2 L3)</td>
+          <td><code>.100</code> à <code>.200</code></td>
+          <td><code>ip helper-address 192.168.10.10</code></td>
+        </tr>
+        <tr>
+          <td><strong>Interco sw0 L3 ↔ sw1 L3</strong></td>
+          <td><code>172.16.0.252/30</code></td>
+          <td><code>.254</code> ↔ <code>.253</code></td>
+          <td>— (IP statiques)</td>
+          <td>Interfaces <code>g0/1</code> (<code>no switchport</code>)</td>
+        </tr>
+        <tr>
+          <td><strong>Interco sw1 L3 ↔ sw2 L3</strong></td>
+          <td><code>172.16.10.252/30</code></td>
+          <td><code>.253</code> ↔ <code>.254</code></td>
+          <td>— (IP statiques)</td>
+          <td>Interfaces <code>g0/2</code> (<code>no switchport</code>)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Transparence simulation vs production :</strong> la validation actuelle est réalisée sous <strong>Cisco Packet Tracer 9.0.1</strong> (avec le service DHCP intégré de <code>Server-PT</code>). Les paramètres de bail (ex. <strong>8 jours</strong>), les réservations par adresse MAC et la console d'administration des baux relèvent du déploiement cible sur <strong>Windows Server 2022</strong> (non paramétrables nativement dans Packet Tracer).
+    </div>
+
+    <h2>4. Configurations Cisco IOS déployées</h2>
+    <div class="cols-3">
+      <div>
+        <h3>sw0 L3 (VLAN 10 · serveur)</h3>
+<pre>enable
+configure terminal
+ip routing
+vlan 10
+vlan 11
+vlan 12
+interface range f0/1-5
+ switchport mode access
+ switchport access vlan 10
+interface vlan 10
+ ip address 192.168.10.254 255.255.255.0
+interface g0/1
+ no switchport
+ ip address 172.16.0.254 255.255.255.252
+router rip
+ version 2
+ network 192.168.10.0
+ network 192.168.11.0
+ network 192.168.12.0
+ network 172.16.0.0
+ network 172.16.10.0
+end
+write memory</pre>
+      </div>
+      <div>
+        <h3>sw1 L3 (VLAN 11 · relay)</h3>
+<pre>enable
+configure terminal
+ip routing
+vlan 10
+vlan 11
+vlan 12
+interface f0/1
+ switchport mode access
+ switchport access vlan 11
+interface vlan 11
+ ip address 192.168.11.254 255.255.255.0
+ ip helper-address 192.168.10.10
+interface g0/1
+ no switchport
+ ip address 172.16.0.253 255.255.255.252
+interface g0/2
+ no switchport
+ ip address 172.16.10.253 255.255.255.252
+router rip
+ version 2
+ network 192.168.10.0
+ network 192.168.11.0
+ network 192.168.12.0
+ network 172.16.0.0
+ network 172.16.10.0
+end
+write memory</pre>
+      </div>
+      <div>
+        <h3>sw2 L3 (VLAN 12 · relay)</h3>
+<pre>enable
+configure terminal
+ip routing
+vlan 10
+vlan 11
+vlan 12
+interface f0/1
+ switchport mode access
+ switchport access vlan 12
+interface vlan 12
+ ip address 192.168.12.254 255.255.255.0
+ ip helper-address 192.168.10.10
+interface g0/2
+ no switchport
+ ip address 172.16.10.254 255.255.255.252
+router rip
+ version 2
+ network 192.168.10.0
+ network 192.168.11.0
+ network 192.168.12.0
+ network 172.16.0.0
+ network 172.16.10.0
+end
+write memory</pre>
+      </div>
+    </div>
+
+    <h2>5. Procédure de vérification et critères de réussite</h2>
+    <table>
+      <thead>
+        <tr><th>Contrôle</th><th>Commande / Action</th><th>Résultat attendu</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>État des interfaces</td><td><code>show ip interface brief</code></td><td>SVI VLAN 10/11/12 et liens <code>g0/1</code>, <code>g0/2</code> à l'état <em>up/up</em>.</td></tr>
+        <tr><td>Table de routage</td><td><code>show ip route</code></td><td>Routes <code>R</code> (RIPv2) apprises vers <code>192.168.10/11/12.0</code> et <code>172.16.x.x/30</code>.</td></tr>
+        <tr><td>Attribution DHCP</td><td><code>ipconfig /all</code> sur poste client</td><td>IP dans <code>.100–.200</code>, masque <code>255.255.255.0</code>, passerelle <code>.254</code> du VLAN, DNS <code>192.168.10.10</code>.</td></tr>
+        <tr><td>Connectivité inter-VLAN</td><td><code>ping 192.168.10.10</code> &amp; ping inter-services</td><td>Réponses ICMP reçues sans perte (0 % loss).</td></tr>
+      </tbody>
+    </table>
+
+    <h2>6. Sécurité et perspectives d'évolution</h2>
+    <ul>
+      <li><strong>DHCP Snooping :</strong> bloquer les serveurs DHCP pirates (<em>Rogue DHCP</em>) en déclarant uniquement le port du serveur officiel en <em>trusted</em>.</li>
+      <li><strong>Réservations DHCP par adresse MAC :</strong> figer les adresses des imprimantes réseau, bornes Wi-Fi et équipements critiques sans saisie statique sur le poste.</li>
+      <li><strong>Migration vers OSPF :</strong> remplacer RIPv2 (limité à 15 sauts, convergence plus lente) par <strong>OSPF area 0</strong> (déjà expérimenté dans la maquette <code>TP_2026-11-02_TP1_Switchs_L3_OSPF.pkt</code>).</li>
+      <li><strong>Haute disponibilité :</strong> ajouter une redondance de passerelle <strong>HSRP</strong> (déjà testée dans <code>TP_2026-10-19_TP3_HSRP.pkt</code>) et un <strong>DHCP Failover</strong> sur second serveur en production Windows Server 2022.</li>
+      <li><strong>Vérification avant présentation :</strong> s'assurer dans <code>E5_INSTA_DHCP_Multi_VLAN_L3.pkt</code> que chaque pool DHCP (VLAN 10, 11, 12) possède bien le masque <code>255.255.255.0</code>, la bonne passerelle <code>.254</code> et le DNS <code>192.168.10.10</code>.</li>
+    </ul>
+
+    <div class="callout ok">
+      <strong>À propos de la maquette initiale (<code>E5_Prototype_DHCP_LAN.pkt</code>) :</strong> le premier prototype réalisé sur un LAN simple (<code>192.168.1.0/24</code>, 1 switch + 2 PC portables) reste archivé dans la bibliothèque du portfolio comme étape de validation unitaire du protocole DHCP avant le passage à l'architecture multi-VLAN ci-dessus.
+    </div>
+
+    <footer class="footer-sign">
+      <span>Mateo Araujo · BTS SIO option SISR · INSTA CFA Paris</span>
+      <span>Fiche E5 alignée sur <code>E5_INSTA_DHCP_Multi_VLAN_L3.pkt</code> · Prête pour impression PDF (Ctrl+P)</span>
+    </footer>
+  </article>
+</body>
+</html>
