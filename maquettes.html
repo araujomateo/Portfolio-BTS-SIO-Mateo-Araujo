@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maquettes Cisco · Mateo Araujo · Portfolio BTS SIO SISR</title>
+  <meta name="description" content="Portfolio BTS SIO option SISR de Mateo Araujo (INSTA CFA Paris) regroupant l'ensemble des 26 maquettes Cisco Packet Tracer, la mission E5 DHCP, la veille technologique IA & cybersécurité et les certifications Cisco." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar" id="top">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand" aria-label="Accueil">
+        <span class="brand-mark">MA</span>
+        <span class="brand-text">
+          <strong>Mateo Araujo</strong>
+          <span>BTS SIO · SISR</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="mainNav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="parcours.html">Parcours</a>
+        <a href="maquettes.html" class="active" aria-current="page">Maquettes Cisco</a>
+        <a href="e5.html">Épreuve E5</a>
+        <a href="e6.html">Épreuve E6</a>
+        <a href="veille.html">Veille &amp; Certif</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" type="button" title="Basculer le thème clair/sombre" aria-label="Changer le thème">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+  <main>
+    <!-- MAQUETTES CISCO -->
+    <section class="section section-alt" id="maquettes">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Bibliothèque complète</span>
+          <h2>Toutes les maquettes Cisco enregistrées</h2>
+          <p>
+            Chaque fichier <code>.pkt</code> et <code>.pka</code> sauvegardé sur le poste a été inventorié,
+            copié localement et dédoublonné par empreinte SHA-256. Cliquez sur une maquette pour ouvrir
+            son schéma réseau, son plan d'adressage IP et sa configuration Cisco IOS.
+          </p>
+        </div>
+
+        <div class="controls-bar">
+          <label class="search-box" aria-label="Rechercher une maquette">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="searchInput" placeholder="Rechercher par nom, VLAN, IP, protocole (ex. OSPF, HSRP, 192.168.10)..." />
+          </label>
+
+          <div class="view-controls">
+            <select id="sortSelect" aria-label="Trier les maquettes">
+              <option value="date-desc">Plus récentes d'abord</option>
+              <option value="date-asc">Plus anciennes d'abord</option>
+              <option value="name-asc">Nom (A → Z)</option>
+              <option value="size-desc">Taille décroissante</option>
+            </select>
+            <div class="segmented" role="group" aria-label="Mode d'affichage">
+              <button type="button" class="seg-btn active" data-view="grid" id="viewGrid" title="Vue grille">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                Grille
+              </button>
+              <button type="button" class="seg-btn" data-view="table" id="viewTable" title="Vue tableau">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+                Tableau
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filtrer par catégorie">
+          <!-- Rempli dynamiquement par app.js -->
+        </div>
+
+        <div class="results-meta" id="resultsMeta"></div>
+
+        <div class="maquettes-grid" id="maquettesGrid"></div>
+
+        <div class="table-wrap hidden" id="maquettesTableWrap">
+          <table class="data-table" id="maquettesTable">
+            <thead>
+              <tr>
+                <th>Maquette</th>
+                <th>Date</th>
+                <th>Type / Dossier d'origine</th>
+                <th>Protocoles / Notions</th>
+                <th>Taille</th>
+                <th class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="maquettesTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="empty-state hidden" id="emptyState">
+          <p>Aucune maquette ne correspond à votre recherche.</p>
+          <button type="button" class="btn btn-secondary" id="resetFilters">Réinitialiser les filtres</button>
+        </div>
+
+        <aside class="dedup-note">
+          <strong>Note d'inventaire (dédoublonnage SHA-256) :</strong>
+          30 fichiers Cisco ont été trouvés au total sur le poste (<code>Cisco Packet Tracer 9.0.1\saves</code>,
+          <code>Desktop</code>, <code>Desktop\cours\informatique\packet tracer</code> et <code>Downloads</code>).
+          Les <strong>4 doublons</strong> suivants ont été écartés pour présenter
+          <strong>26 maquettes uniques</strong> (24 <code>.pkt</code> + 2 <code>.pka</code>) :
+          <code>Cours_2026-10-19_Relais_DHCP.pkt</code>, <code>TP_2026-10-19_TP3_HSRP.pkt</code> <code>TP_2026-10-19_TP2_3_Routeurs.pkt</code> et une maquette du 21/12/2026 identique à un TP précédent.
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Mateo Araujo</strong> · BTS SIO option SISR · INSTA CFA Paris
+      </div>
+      <div class="footer-meta">
+        26 maquettes Cisco uniques (24 <code>.pkt</code> + 2 <code>.pka</code>) · 16 topologies documentées · Décembre 2026
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DETAIL MAQUETTE -->
+  <div class="modal-backdrop hidden" id="maquetteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges" id="modalBadges"></div>
+          <h2 id="modalTitle">Titre de la maquette</h2>
+          <p class="modal-sub" id="modalSub"></p>
+        </div>
+        <button type="button" class="icon-btn modal-close" id="modalClose" aria-label="Fermer">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX IMAGES E5 -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu de l'image">
+    <button type="button" class="icon-btn lightbox-close" id="lightboxClose" aria-label="Fermer">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <img id="lightboxImg" src="" alt="" />
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

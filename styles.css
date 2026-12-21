@@ -159,6 +159,11 @@ a {
   background: var(--surface);
 }
 
+.nav a.active {
+  color: var(--accent);
+  background: var(--surface);
+}
+
 .topbar-actions {
   display: flex;
   align-items: center;

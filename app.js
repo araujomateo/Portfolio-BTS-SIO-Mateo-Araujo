@@ -430,6 +430,7 @@
     }
   });
 
+  if (els.grid) {
   /* Filtres, recherche, tri, vue */
   els.filterPills.addEventListener("click", e => {
     const btn = e.target.closest("[data-filter]");
@@ -470,6 +471,8 @@
     renderFilterPills();
     renderList();
   });
+
+  }
 
   /* Onglets section E5 & boutons Copier */
   document.addEventListener("click", e => {
@@ -530,7 +533,9 @@
   });
 
   /* Initialisation */
-  renderHeroStats();
-  renderFilterPills();
-  renderList();
+  if (els.heroStats) renderHeroStats();
+  if (els.grid) {
+    renderFilterPills();
+    renderList();
+  }
 })();

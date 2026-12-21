@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Épreuve E5 · Mateo Araujo · Portfolio BTS SIO SISR</title>
+  <meta name="description" content="Portfolio BTS SIO option SISR de Mateo Araujo (INSTA CFA Paris) regroupant l'ensemble des 26 maquettes Cisco Packet Tracer, la mission E5 DHCP, la veille technologique IA & cybersécurité et les certifications Cisco." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar" id="top">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand" aria-label="Accueil">
+        <span class="brand-mark">MA</span>
+        <span class="brand-text">
+          <strong>Mateo Araujo</strong>
+          <span>BTS SIO · SISR</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="mainNav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="parcours.html">Parcours</a>
+        <a href="maquettes.html">Maquettes Cisco</a>
+        <a href="e5.html" class="active" aria-current="page">Épreuve E5</a>
+        <a href="e6.html">Épreuve E6</a>
+        <a href="veille.html">Veille &amp; Certif</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" type="button" title="Basculer le thème clair/sombre" aria-label="Changer le thème">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+  <main>
+    <!-- ÉPREUVE E5 -->
+    <section class="section" id="epreuve-e5">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Épreuve E5 · Situation 1 · BTS Blanc · Réalisation professionnelle</span>
+          <h2>Serveur DHCP centralisé en architecture multi-VLAN</h2>
+          <p>
+            PME fictive « INSTA » (25 salariés, 22 postes Windows 11, 3 services segmentés).
+            Architecture 100 % alignée sur la maquette <code>E5_INSTA_DHCP_Multi_VLAN_L3.pkt</code> : 3 switchs de niveau 3,
+            relais DHCP (<code>ip helper-address</code>) et routage dynamique RIPv2.
+          </p>
+        </div>
+
+        <div class="e5-diagram-card">
+          <div class="e5-diagram-head">
+            <div>
+              <strong>Topologie logique &amp; ports</strong>
+              <span><code>E5_INSTA_DHCP_Multi_VLAN_L3.pkt</code> · Cisco Packet Tracer 9.0.1</span>
+            </div>
+            <div class="badge-row">
+              <span class="badge badge-emerald">DHCP centralisé : 192.168.10.10</span>
+              <span class="badge badge-cyan">3 Switchs L3 · RIPv2</span>
+              <span class="badge badge-amber">Relais ip helper-address</span>
+            </div>
+          </div>
+          <svg viewBox="0 0 760 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture E5 multi-VLAN E5_INSTA_DHCP_Multi_VLAN_L3.pkt">
+            <line x1="88" y1="100" x2="225" y2="100" stroke="#10b981" stroke-width="2.4" />
+            <line x1="225" y1="100" x2="225" y2="170" stroke="#64748b" stroke-width="2" />
+            <line x1="225" y1="100" x2="430" y2="100" stroke="#22d3ee" stroke-width="2.6" />
+            <line x1="430" y1="100" x2="430" y2="170" stroke="#64748b" stroke-width="2" />
+            <line x1="430" y1="100" x2="635" y2="100" stroke="#22d3ee" stroke-width="2.6" />
+            <line x1="635" y1="100" x2="635" y2="170" stroke="#64748b" stroke-width="2" />
+
+            <circle cx="118" cy="100" r="3.4" fill="#10b981" />
+            <circle cx="196" cy="100" r="3.4" fill="#10b981" />
+            <circle cx="255" cy="100" r="3.4" fill="#10b981" />
+            <circle cx="400" cy="100" r="3.4" fill="#10b981" />
+            <circle cx="460" cy="100" r="3.4" fill="#10b981" />
+            <circle cx="605" cy="100" r="3.4" fill="#10b981" />
+
+            <rect x="275" y="70" width="106" height="20" rx="4" fill="#0f172a" stroke="#22d3ee" stroke-width="1"/>
+            <text x="328" y="83" text-anchor="middle" font-size="9.5" font-family="Consolas, monospace" fill="#67e8f9">172.16.0.252/30</text>
+            <text x="260" y="116" font-size="8.5" font-family="Consolas, monospace" fill="#94a3b8">.254</text>
+            <text x="380" y="116" font-size="8.5" font-family="Consolas, monospace" fill="#94a3b8">.253</text>
+
+            <rect x="479" y="70" width="110" height="20" rx="4" fill="#0f172a" stroke="#22d3ee" stroke-width="1"/>
+            <text x="534" y="83" text-anchor="middle" font-size="9.5" font-family="Consolas, monospace" fill="#67e8f9">172.16.10.252/30</text>
+            <text x="464" y="116" font-size="8.5" font-family="Consolas, monospace" fill="#94a3b8">.253</text>
+            <text x="585" y="116" font-size="8.5" font-family="Consolas, monospace" fill="#94a3b8">.254</text>
+
+            <text x="155" y="90" text-anchor="middle" font-size="8.5" font-family="Consolas, monospace" fill="#6ee7b7">Fa0/1–5</text>
+
+            <rect x="64" y="72" width="46" height="56" rx="6" fill="#0d2e29" stroke="#10b981" stroke-width="2"/>
+            <line x1="74" y1="86" x2="100" y2="86" stroke="#6ee7b7" stroke-width="2"/>
+            <line x1="74" y1="95" x2="100" y2="95" stroke="#6ee7b7" stroke-width="2"/>
+            <circle cx="96" cy="116" r="3" fill="#34d399"/>
+            <text x="87" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#e2e8f0">Serveur DHCP</text>
+            <text x="87" y="160" text-anchor="middle" font-size="9.5" font-family="Consolas, monospace" fill="#6ee7b7">192.168.10.10</text>
+
+            <rect x="196" y="76" width="58" height="48" rx="7" fill="#102a43" stroke="#38bdf8" stroke-width="2.2"/>
+            <circle cx="225" cy="100" r="11" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+            <path d="M209 100 h32 M225 84 v32" stroke="#7dd3fc" stroke-width="1.3"/>
+            <text x="225" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#e2e8f0">sw0 L3</text>
+            <text x="225" y="67" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#93c5fd">RIPv2 · ip routing</text>
+
+            <rect x="401" y="76" width="58" height="48" rx="7" fill="#102a43" stroke="#38bdf8" stroke-width="2.2"/>
+            <circle cx="430" cy="100" r="11" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+            <path d="M414 100 h32 M430 84 v32" stroke="#7dd3fc" stroke-width="1.3"/>
+            <text x="430" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#e2e8f0">sw1 L3</text>
+            <text x="430" y="67" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#fbbf24">ip helper → .10.10</text>
+
+            <rect x="606" y="76" width="58" height="48" rx="7" fill="#102a43" stroke="#38bdf8" stroke-width="2.2"/>
+            <circle cx="635" cy="100" r="11" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+            <path d="M619 100 h32 M635 84 v32" stroke="#7dd3fc" stroke-width="1.3"/>
+            <text x="635" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#e2e8f0">sw2 L3</text>
+            <text x="635" y="67" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#fbbf24">ip helper → .10.10</text>
+
+            <rect x="165" y="166" width="120" height="42" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1.4"/>
+            <text x="225" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e2e8f0">VLAN 10 · Serveurs</text>
+            <text x="225" y="199" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#cbd5e1">192.168.10.0/24</text>
+
+            <rect x="370" y="166" width="120" height="42" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1.4"/>
+            <text x="430" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e2e8f0">VLAN 11 · Études</text>
+            <text x="430" y="199" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#cbd5e1">192.168.11.0/24</text>
+
+            <rect x="575" y="166" width="120" height="42" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1.4"/>
+            <text x="635" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e2e8f0">VLAN 12 · Support</text>
+            <text x="635" y="199" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#cbd5e1">192.168.12.0/24</text>
+          </svg>
+        </div>
+
+        <div class="e5-card">
+          <div class="e5-tabs" role="tablist" aria-label="Détails de la réalisation E5">
+            <button type="button" class="e5-tab active" data-e5-tab="plan" role="tab" aria-selected="true">Plan d'adressage &amp; Synthèse</button>
+            <button type="button" class="e5-tab" data-e5-tab="cli" role="tab" aria-selected="false">Configs Cisco IOS</button>
+            <button type="button" class="e5-tab" data-e5-tab="tests" role="tab" aria-selected="false">Tests &amp; Sécurité</button>
+            <button type="button" class="e5-tab" data-e5-tab="oral" role="tab" aria-selected="false">Guide oral BTS blanc</button>
+          </div>
+
+          <div class="e5-panel" data-e5-panel="plan">
+            <p>
+              <strong>Objectif :</strong> supprimer les conflits d'adresses IP causés par la saisie manuelle
+              et segmenter les services de la PME « INSTA » tout en conservant un <strong>serveur DHCP unique</strong>
+              (<code>192.168.10.10</code>) à budget nul.
+            </p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>VLAN / Lien</th><th>Réseau</th><th>Passerelle (SVI)</th><th>Étendue DHCP</th><th>Rôle / Options</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>VLAN 10</strong> · Serveurs</td><td><code>192.168.10.0/24</code></td><td><code>192.168.10.254</code></td><td><code>.100 – .200</code></td><td>Serveur DHCP fixe <code>192.168.10.10</code></td></tr>
+                  <tr><td><strong>VLAN 11</strong> · Études</td><td><code>192.168.11.0/24</code></td><td><code>192.168.11.254</code></td><td><code>.100 – .200</code></td><td><code>ip helper-address 192.168.10.10</code></td></tr>
+                  <tr><td><strong>VLAN 12</strong> · Support</td><td><code>192.168.12.0/24</code></td><td><code>192.168.12.254</code></td><td><code>.100 – .200</code></td><td><code>ip helper-address 192.168.10.10</code></td></tr>
+                  <tr><td><strong>sw0 L3 ↔ sw1 L3</strong></td><td><code>172.16.0.252/30</code></td><td><code>.254 ↔ .253</code></td><td>—</td><td>Lien routé <code>g0/1</code> (RIPv2)</td></tr>
+                  <tr><td><strong>sw1 L3 ↔ sw2 L3</strong></td><td><code>172.16.10.252/30</code></td><td><code>.253 ↔ .254</code></td><td>—</td><td>Lien routé <code>g0/2</code> (RIPv2)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="e5-honest-note">
+              <strong>Précision jury (simulation vs production) :</strong> la démonstration est simulée sur
+              Cisco Packet Tracer 9.0.1 (<code>Server-PT</code>). Les paramètres avancés comme la durée de bail
+              de 8 jours, les réservations MAC et la console des baux correspondent au déploiement cible sous
+              <strong>Windows Server 2022</strong>. L'ancien prototype sur LAN simple (<code>E5_Prototype_DHCP_LAN.pkt</code>,
+              <code>192.168.1.0/24</code>) reste archivé dans la bibliothèque comme première étape de validation.
+            </p>
+          </div>
+
+          <div class="e5-panel hidden" data-e5-panel="cli">
+            <div class="e5-cli-grid">
+              <div class="cli-box">
+                <div class="cli-toolbar">
+                  <span>sw0 L3 · VLAN 10 (serveur)</span>
+                  <button type="button" class="copy-btn" data-copy-target="e5CliSw0">Copier</button>
+                </div>
+<pre id="e5CliSw0">ip routing
+vlan 10
+vlan 11
+vlan 12
+int range f0/1-5
+ switchport mode access
+ switchport access vlan 10
+int vlan 10
+ ip address 192.168.10.254 255.255.255.0
+int g0/1
+ no switchport
+ ip address 172.16.0.254 255.255.255.252
+router rip
+ version 2
+ network 192.168.10.0
+ network 192.168.11.0
+ network 192.168.12.0
+ network 172.16.0.0
+ network 172.16.10.0</pre>
+              </div>
+              <div class="cli-box">
+                <div class="cli-toolbar">
+                  <span>sw1 L3 · VLAN 11 (relay)</span>
+                  <button type="button" class="copy-btn" data-copy-target="e5CliSw1">Copier</button>
+                </div>
+<pre id="e5CliSw1">ip routing
+vlan 10
+vlan 11
+vlan 12
+int f0/1
+ switchport mode access
+ switchport access vlan 11
+int vlan 11
+ ip address 192.168.11.254 255.255.255.0
+ ip helper-address 192.168.10.10
+int g0/1
+ no switchport
+ ip address 172.16.0.253 255.255.255.252
+int g0/2
+ no switchport
+ ip address 172.16.10.253 255.255.255.252
+router rip
+ version 2
+ network 192.168.10.0
+ network 192.168.11.0
+ network 192.168.12.0
+ network 172.16.0.0
+ network 172.16.10.0</pre>
+              </div>
+              <div class="cli-box">
+                <div class="cli-toolbar">
+                  <span>sw2 L3 · VLAN 12 (relay)</span>
+                  <button type="button" class="copy-btn" data-copy-target="e5CliSw2">Copier</button>
+                </div>
+<pre id="e5CliSw2">ip routing
+vlan 10
+vlan 11
+vlan 12
+int f0/1
+ switchport mode access
+ switchport access vlan 12
+int vlan 12
+ ip address 192.168.12.254 255.255.255.0
+ ip helper-address 192.168.10.10
+int g0/2
+ no switchport
+ ip address 172.16.10.254 255.255.255.252
+router rip
+ version 2
+ network 192.168.10.0
+ network 192.168.11.0
+ network 192.168.12.0
+ network 172.16.0.0
+ network 172.16.10.0</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="e5-panel hidden" data-e5-panel="tests">
+            <div class="e5-checks-grid">
+              <div>
+                <h4>Tests de validation à montrer en direct</h4>
+                <ul class="check-list">
+                  <li><code>show ip interface brief</code> → toutes les SVI et liens <code>g0/1–g0/2</code> en <em>up/up</em>.</li>
+                  <li><code>show ip route</code> → routes RIPv2 (<code>R</code>) vers <code>192.168.10/11/12.0</code> et <code>172.16.x.x</code>.</li>
+                  <li><code>ipconfig /all</code> sur un poste du VLAN 11 → IP <code>192.168.11.100–200</code>, masque <code>255.255.255.0</code>, passerelle <code>.254</code>, DNS <code>192.168.10.10</code>.</li>
+                  <li><code>ping 192.168.10.10</code> depuis les VLANs 11 et 12 → 0 % de perte.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Sécurité &amp; axes d'amélioration</h4>
+                <ul class="check-list">
+                  <li><strong>DHCP Snooping :</strong> bloquer tout serveur DHCP pirate (seul le port du serveur officiel en <em>trusted</em>).</li>
+                  <li><strong>Réservations par MAC :</strong> figer l'IP des imprimantes et équipements critiques sans configuration statique locale.</li>
+                  <li><strong>Migration OSPF :</strong> remplacer RIPv2 (15 sauts max) par <strong>OSPF area 0</strong> (cf. <code>TP_2026-11-02_TP1_Switchs_L3_OSPF.pkt</code>).</li>
+                  <li><strong>Haute disponibilité :</strong> passerelles redondantes <strong>HSRP</strong> (cf. <code>TP_2026-10-19_TP3_HSRP.pkt</code>) et DHCP Failover en production.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="e5-panel hidden" data-e5-panel="oral">
+            <div class="e5-checks-grid">
+              <div>
+                <h4>Plan d'exposé recommandé (5 minutes)</h4>
+                <ol class="oral-steps">
+                  <li><strong>Contexte (45 s) :</strong> PME INSTA, conflits d'IP manuels, 3 services à segmenter.</li>
+                  <li><strong>Choix techniques (1 min) :</strong> 1 serveur DHCP unique + relais <code>ip helper-address</code> sur switchs L3 pour limiter les coûts.</li>
+                  <li><strong>Démo Packet Tracer (2 min) :</strong> ouvrir <code>E5_INSTA_DHCP_Multi_VLAN_L3.pkt</code>, montrer <code>show ip route</code>, renouveler l'IP d'un PC du VLAN 11, lancer un <code>ping</code> inter-VLAN.</li>
+                  <li><strong>Sécurité &amp; limites (1 min 15) :</strong> expliquer honnêtement la différence Packet Tracer vs Windows Server 2022, puis citer DHCP Snooping, OSPF et HSRP.</li>
+                </ol>
+              </div>
+              <div>
+                <h4>Questions fréquentes du jury</h4>
+                <div class="qa-list">
+                  <div class="qa-item">
+                    <strong>Pourquoi faut-il <code>ip helper-address</code> ?</strong>
+                    <span>Les demandes d'adresse IP envoyées par un PC restent bloquées dans son VLAN (diffusion locale). La commande <code>ip helper-address 192.168.10.10</code> redirige ces demandes vers le serveur DHCP situé dans le VLAN 10.</span>
+                  </div>
+                  <div class="qa-item">
+                    <strong>Pourquoi des liens en <code>/30</code> ?</strong>
+                    <span>Un lien point-à-point entre deux switchs L3 n'a besoin que de 2 IP utilisables : <code>/30</code> évite le gaspillage d'adresses.</span>
+                  </div>
+                  <div class="qa-item">
+                    <strong>Que se passe-t-il si le serveur DHCP tombe ?</strong>
+                    <span>Les postes gardent leur bail jusqu'à expiration, mais les nouveaux n'obtiennent plus d'IP. Solution pro : DHCP Failover (2 serveurs).</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc-links">
+            <a class="btn btn-primary" href="./documents/Fiche_E5_INSTA_DHCP_Multi_VLAN.html" target="_blank" rel="noopener">Ouvrir la Fiche E5 (PDF / Imprimer)</a>
+            <a class="btn btn-secondary" href="./maquettes/E5_INSTA_DHCP_Multi_VLAN_L3.pkt" download>Télécharger E5_INSTA_DHCP_Multi_VLAN_L3.pkt</a>
+            <a class="btn btn-secondary" href="./documents/Fiche_realisation_serveur_DHCP.docx" download>Fiche complète (.docx)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉPREUVE E5 · SITUATION 2 -->
+    <section class="section section-alt" id="epreuve-e5-situation-2">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Épreuve E5 · Situation 2 · Support et mise à disposition de services</span>
+          <h2>Extension du réseau à 5 services avec adressage automatique</h2>
+          <p>
+            Réalisation basée sur la maquette <code>E5_Situation2_Reseau_5VLAN_L3.pkt</code> (TP du 14/12/2026) : 3 switchs multicouches 3560, 1 routeur 2901, 2 switchs 2960, 1 serveur DHCP et 5 portables.
+            Chaque service a son propre VLAN (2 à 6) et tous les postes reçoivent automatiquement leur
+            configuration réseau depuis un serveur DHCP unique, même s'il se trouve à l'autre bout du réseau.
+          </p>
+        </div>
+
+        <div class="e5-diagram-card">
+          <div class="e5-diagram-head">
+            <div>
+              <strong>Topologie complète</strong>
+              <span><code>E5_Situation2_Reseau_5VLAN_L3.pkt</code> · Cisco Packet Tracer 9.0.1</span>
+            </div>
+            <div class="badge-row">
+              <span class="badge badge-cyan">3 Switchs L3 · RIPv2</span>
+              <span class="badge badge-amber">Routeur · sous-interface 802.1Q</span>
+              <span class="badge badge-emerald">DHCP unique : 192.168.2.1</span>
+            </div>
+          </div>
+            <svg class="e6-topology" viewBox="0 0 960 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Topologie complète : 3 switchs multicouches, 1 routeur, 2 switchs, 1 serveur DHCP et 5 portables répartis sur 5 VLAN">
+            <line x1="236" y1="259" x2="364" y2="152" stroke="#a78bfa" stroke-width="2.4" stroke-dasharray="6 4"/>
+            <line x1="364" y1="152" x2="567" y2="155" stroke="#22d3ee" stroke-width="2.6"/>
+            <line x1="567" y1="155" x2="699" y2="251" stroke="#22d3ee" stroke-width="2.6"/>
+            <line x1="699" y1="251" x2="744" y2="355" stroke="#22d3ee" stroke-width="2.6"/>
+            <line x1="744" y1="355" x2="582" y2="421" stroke="#a78bfa" stroke-width="2.4" stroke-dasharray="6 4"/>
+            <line x1="236" y1="259" x2="257" y2="396" stroke="#64748b" stroke-width="2"/>
+            <line x1="236" y1="259" x2="70" y2="373" stroke="#10b981" stroke-width="2.2"/>
+            <line x1="364" y1="152" x2="197" y2="94" stroke="#64748b" stroke-width="2"/>
+            <line x1="567" y1="155" x2="720" y2="70" stroke="#64748b" stroke-width="2"/>
+            <line x1="699" y1="251" x2="859" y2="212" stroke="#64748b" stroke-width="2"/>
+            <line x1="582" y1="421" x2="715" y2="484" stroke="#64748b" stroke-width="2"/>
+            <rect x="429.5" y="133.5" width="72" height="17" rx="4" fill="#0f172a" stroke="#22d3ee" stroke-width="1"/><text x="465.5" y="145.5" text-anchor="middle" font-size="9.2" font-family="Consolas, monospace" fill="#67e8f9">1.1.1.0/24</text>
+            <rect x="643.0" y="187.0" width="72" height="17" rx="4" fill="#0f172a" stroke="#22d3ee" stroke-width="1"/><text x="679.0" y="199.0" text-anchor="middle" font-size="9.2" font-family="Consolas, monospace" fill="#67e8f9">1.1.2.0/24</text>
+            <rect x="733.5" y="291.0" width="72" height="17" rx="4" fill="#0f172a" stroke="#22d3ee" stroke-width="1"/><text x="769.5" y="303.0" text-anchor="middle" font-size="9.2" font-family="Consolas, monospace" fill="#67e8f9">1.1.3.0/24</text>
+            <rect x="249.0" y="193.5" width="42" height="17" rx="4" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/><text x="270.0" y="205.5" text-anchor="middle" font-size="9.2" font-family="Consolas, monospace" fill="#c4b5fd">trunk</text>
+            <rect x="682.0" y="376.0" width="42" height="17" rx="4" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/><text x="703.0" y="388.0" text-anchor="middle" font-size="9.2" font-family="Consolas, monospace" fill="#c4b5fd">dot1Q</text>
+            <rect x="337" y="130" width="54" height="44" rx="7" fill="#102a43" stroke="#38bdf8" stroke-width="2.2"/><circle cx="364" cy="152" r="10" fill="none" stroke="#38bdf8" stroke-width="1.5"/><path d="M349 152 h30 M364 137 v30" stroke="#7dd3fc" stroke-width="1.3"/><text x="364" y="116" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e2e8f0">Multilayer Switch0</text><text x="364" y="128" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#93c5fd">VLAN 2 + 3 · .2.254 / .3.254</text>
+            <rect x="540" y="133" width="54" height="44" rx="7" fill="#102a43" stroke="#38bdf8" stroke-width="2.2"/><circle cx="567" cy="155" r="10" fill="none" stroke="#38bdf8" stroke-width="1.5"/><path d="M552 155 h30 M567 140 v30" stroke="#7dd3fc" stroke-width="1.3"/><text x="567" y="119" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e2e8f0">Multilayer Switch1</text><text x="567" y="131" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#93c5fd">VLAN 4 · .4.254</text>
+            <rect x="672" y="229" width="54" height="44" rx="7" fill="#102a43" stroke="#38bdf8" stroke-width="2.2"/><circle cx="699" cy="251" r="10" fill="none" stroke="#38bdf8" stroke-width="1.5"/><path d="M684 251 h30 M699 236 v30" stroke="#7dd3fc" stroke-width="1.3"/><text x="671" y="249" text-anchor="end" font-size="10.5" font-weight="700" fill="#e2e8f0">Multilayer Switch2</text><text x="671" y="261" text-anchor="end" font-size="9" font-family="Consolas, monospace" fill="#93c5fd">VLAN 5 · .5.254</text>
+            <circle cx="744" cy="355" r="22" fill="#2a1f0d" stroke="#f59e0b" stroke-width="2.2"/><path d="M733 350 h7 M748 350 h7 M733 360 h7 M748 360 h7" stroke="#fbbf24" stroke-width="1.6"/><text x="772" y="353" text-anchor="start" font-size="10.5" font-weight="700" fill="#e2e8f0">Router0</text><text x="772" y="365" text-anchor="start" font-size="9" font-family="Consolas, monospace" fill="#fbbf24">g0/1.6 · .6.254</text>
+            <rect x="210" y="246" width="52" height="26" rx="5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.6"/><path d="M222 255 h28 M222 263 h28" stroke="#94a3b8" stroke-width="1.4"/><text x="204" y="257" text-anchor="end" font-size="10.5" font-weight="700" fill="#e2e8f0">Switch0</text><text x="204" y="269" text-anchor="end" font-size="9" font-family="Consolas, monospace" fill="#cbd5e1">VLAN 2</text>
+            <rect x="556" y="408" width="52" height="26" rx="5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.6"/><path d="M568 417 h28 M568 425 h28" stroke="#94a3b8" stroke-width="1.4"/><text x="550" y="419" text-anchor="end" font-size="10.5" font-weight="700" fill="#e2e8f0">Switch1</text><text x="550" y="431" text-anchor="end" font-size="9" font-family="Consolas, monospace" fill="#cbd5e1">VLAN 6</text>
+            <rect x="53" y="349" width="34" height="48" rx="5" fill="#0d2e29" stroke="#10b981" stroke-width="2"/><path d="M61 361 h18 M61 369 h18" stroke="#6ee7b7" stroke-width="2"/><circle cx="76" cy="386" r="2.6" fill="#34d399"/><text x="70" y="410" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e2e8f0">Server0 (DHCP)</text><text x="70" y="422" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#6ee7b7">192.168.2.1</text>
+            <rect x="241" y="383" width="32" height="20" rx="2" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.6"/><path d="M236 407 h42 l-4 -4 h-34 z" fill="#334155" stroke="#cbd5e1" stroke-width="1.2"/><text x="257" y="424" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e2e8f0">Laptop0</text><text x="257" y="436" text-anchor="middle" font-size="9" font-family="Consolas, monospace" fill="#cbd5e1">VLAN 2 · DHCP</text>
+            <rect x="181" y="81" width="32" height="20" rx="2" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.6"/><path d="M176 105 h42 l-4 -4 h-34 z" fill="#334155" stroke="#cbd5e1" stroke-width="1.2"/><text x="169" y="92" text-anchor="end" font-size="10.5" font-weight="700" fill="#e2e8f0">Laptop1</text><text x="169" y="104" text-anchor="end" font-size="9" font-family="Consolas, monospace" fill="#cbd5e1">VLAN 3 · DHCP</text>
+            <rect x="704" y="57" width="32" height="20" rx="2" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.6"/><path d="M699 81 h42 l-4 -4 h-34 z" fill="#334155" stroke="#cbd5e1" stroke-width="1.2"/><text x="748" y="68" text-anchor="start" font-size="10.5" font-weight="700" fill="#e2e8f0">Laptop2</text><text x="748" y="80" text-anchor="start" font-size="9" font-family="Consolas, monospace" fill="#cbd5e1">VLAN 4 · DHCP</text>
+            <rect x="843" y="199" width="32" height="20" rx="2" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.6"/><path d="M838 223 h42 l-4 -4 h-34 z" fill="#334155" stroke="#cbd5e1" stroke-width="1.2"/><text x="887" y="210" text-anchor="start" font-size="10.5" font-weight="700" fill="#e2e8f0">Laptop3</text><text x="887" y="222" text-anchor="start" font-size="9" font-family="Consolas, monospace" fill="#cbd5e1">VLAN 5 · DHCP</text>
+            <rect x="699" y="471" width="32" height="20" rx="2" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.6"/><path d="M694 495 h42 l-4 -4 h-34 z" fill="#334155" stroke="#cbd5e1" stroke-width="1.2"/><text x="743" y="482" text-anchor="start" font-size="10.5" font-weight="700" fill="#e2e8f0">Laptop4</text><text x="743" y="494" text-anchor="start" font-size="9" font-family="Consolas, monospace" fill="#cbd5e1">VLAN 6 · DHCP</text>
+            </svg>
+        </div>
+
+        <div class="e5-card">
+          <div class="e5-tabs" role="tablist" aria-label="Détails de la situation 2">
+            <button type="button" class="e5-tab active" data-e5-tab="plan" role="tab" aria-selected="true">Plan d'adressage &amp; Synthèse</button>
+            <button type="button" class="e5-tab" data-e5-tab="cli" role="tab" aria-selected="false">Configs Cisco IOS</button>
+            <button type="button" class="e5-tab" data-e5-tab="tests" role="tab" aria-selected="false">Tests &amp; Évolutions</button>
+            <button type="button" class="e5-tab" data-e5-tab="oral" role="tab" aria-selected="false">Guide oral</button>
+          </div>
+
+          <div class="e5-panel" data-e5-panel="plan">
+            <p>
+              <strong>Besoin :</strong> raccorder 5 services au réseau, chacun dans son propre VLAN, et mettre à leur
+              disposition un adressage automatique. Un seul serveur DHCP (<code>192.168.2.1</code>, VLAN 2) distribue les
+              adresses aux 5 VLAN grâce au relais <code>ip helper-address</code> configuré sur chaque passerelle. Les trois
+              switchs multicouches et le routeur échangent leurs routes avec <strong>RIPv2</strong>.
+            </p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>VLAN</th><th>Réseau</th><th>Passerelle</th><th>Machines</th><th>Ports</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>VLAN 2</strong></td><td><code>192.168.2.0/24</code></td><td><code>192.168.2.254</code> (Multilayer Switch0)</td><td>Server0 (192.168.2.1 fixe), Laptop0</td><td>Switch0 · Fa0/1, Fa0/2</td></tr>
+                  <tr><td><strong>VLAN 3</strong></td><td><code>192.168.3.0/24</code></td><td><code>192.168.3.254</code> (Multilayer Switch0)</td><td>Laptop1</td><td>Multilayer Switch0 · Fa0/1</td></tr>
+                  <tr><td><strong>VLAN 4</strong></td><td><code>192.168.4.0/24</code></td><td><code>192.168.4.254</code> (Multilayer Switch1)</td><td>Laptop2</td><td>Multilayer Switch1 · Fa0/1</td></tr>
+                  <tr><td><strong>VLAN 5</strong></td><td><code>192.168.5.0/24</code></td><td><code>192.168.5.254</code> (Multilayer Switch2)</td><td>Laptop3</td><td>Multilayer Switch2 · Fa0/1</td></tr>
+                  <tr><td><strong>VLAN 6</strong></td><td><code>192.168.6.0/24</code></td><td><code>192.168.6.254</code> (Router0 · g0/1.6)</td><td>Laptop4</td><td>Switch1 · Fa0/1</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-wrap" style="margin-top:1rem">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Liaison</th><th>Interfaces</th><th>Adresses</th><th>Type</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Multilayer Switch0 ↔ Multilayer Switch1</strong></td><td><code>Gi0/2 ↔ Gi0/2</code></td><td><code>1.1.1.1 ↔ 1.1.1.2 /24</code></td><td>Lien routé (RIPv2)</td></tr>
+                  <tr><td><strong>Multilayer Switch1 ↔ Multilayer Switch2</strong></td><td><code>Gi0/1 ↔ Gi0/1</code></td><td><code>1.1.2.1 ↔ 1.1.2.2 /24</code></td><td>Lien routé (RIPv2)</td></tr>
+                  <tr><td><strong>Multilayer Switch2 ↔ Router0</strong></td><td><code>Gi0/2 ↔ Gi0/0</code></td><td><code>1.1.3.1 ↔ 1.1.3.2 /24</code></td><td>Lien routé (RIPv2)</td></tr>
+                  <tr><td><strong>Switch0 ↔ Multilayer Switch0</strong></td><td><code>Gi0/1 ↔ Gi0/1</code></td><td>—</td><td>Trunk 802.1Q</td></tr>
+                  <tr><td><strong>Router0 ↔ Switch1</strong></td><td><code>Gi0/1 ↔ Gi0/1</code></td><td>—</td><td>Trunk 802.1Q (sous-interface .6)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="e5-honest-note">
+              <strong>Différence avec la situation 1 :</strong> ici le serveur DHCP doit servir des postes situés jusqu'à
+              4 équipements plus loin (Laptop4 dans le VLAN 6), à travers une chaîne de 3 switchs multicouches et un routeur.
+            </p>
+          </div>
+
+          <div class="e5-panel hidden" data-e5-panel="cli">
+            <div class="e5-cli-grid">
+              <div class="cli-box">
+                <div class="cli-toolbar">
+                  <span>Multilayer Switch0 · VLAN 2 et 3</span>
+                  <button type="button" class="copy-btn" data-copy-target="s2CliMl0">Copier</button>
+                </div>
+<pre id="s2CliMl0">ip routing
+interface FastEthernet0/1
+ switchport access vlan 3
+ switchport mode access
+interface GigabitEthernet0/2
+ no switchport
+ ip address 1.1.1.1 255.255.255.0
+interface Vlan2
+ ip address 192.168.2.254 255.255.255.0
+ ip helper-address 192.168.2.1
+interface Vlan3
+ ip address 192.168.3.254 255.255.255.0
+ ip helper-address 192.168.2.1
+router rip
+ version 2
+ network 1.0.0.0
+ network 192.168.2.0
+ network 192.168.3.0
+ network 192.168.4.0
+ network 192.168.5.0
+ network 192.168.6.0</pre>
+              </div>
+              <div class="cli-box">
+                <div class="cli-toolbar">
+                  <span>Multilayer Switch1 · VLAN 4</span>
+                  <button type="button" class="copy-btn" data-copy-target="s2CliMl1">Copier</button>
+                </div>
+<pre id="s2CliMl1">ip routing
+interface FastEthernet0/1
+ switchport access vlan 4
+ switchport mode access
+interface GigabitEthernet0/1
+ no switchport
+ ip address 1.1.2.1 255.255.255.0
+interface GigabitEthernet0/2
+ no switchport
+ ip address 1.1.1.2 255.255.255.0
+interface Vlan4
+ ip address 192.168.4.254 255.255.255.0
+ ip helper-address 192.168.2.1
+router rip
+ version 2
+ network 1.0.0.0
+ network 192.168.2.0
+ network 192.168.3.0
+ network 192.168.4.0
+ network 192.168.5.0
+ network 192.168.6.0</pre>
+              </div>
+              <div class="cli-box">
+                <div class="cli-toolbar">
+                  <span>Multilayer Switch2 · VLAN 5</span>
+                  <button type="button" class="copy-btn" data-copy-target="s2CliMl2">Copier</button>
+                </div>
+<pre id="s2CliMl2">ip routing
+interface FastEthernet0/1
+ switchport access vlan 5
+ switchport mode access
+interface GigabitEthernet0/1
+ no switchport
+ ip address 1.1.2.2 255.255.255.0
+interface GigabitEthernet0/2
+ no switchport
+ ip address 1.1.3.1 255.255.255.0
+interface Vlan5
+ ip address 192.168.5.254 255.255.255.0
+ ip helper-address 192.168.2.1
+router rip
+ version 2
+ network 1.0.0.0
+ network 192.168.2.0
+ network 192.168.3.0
+ network 192.168.4.0
+ network 192.168.5.0
+ network 192.168.6.0</pre>
+              </div>
+              <div class="cli-box">
+                <div class="cli-toolbar">
+                  <span>Router0 · VLAN 6</span>
+                  <button type="button" class="copy-btn" data-copy-target="s2CliR0">Copier</button>
+                </div>
+<pre id="s2CliR0">interface GigabitEthernet0/0
+ ip address 1.1.3.2 255.255.255.0
+interface GigabitEthernet0/1
+ no ip address
+interface GigabitEthernet0/1.6
+ encapsulation dot1Q 6
+ ip address 192.168.6.254 255.255.255.0
+ ip helper-address 192.168.2.1
+router rip
+ version 2
+ network 1.0.0.0
+ network 192.168.2.0
+ network 192.168.3.0
+ network 192.168.4.0
+ network 192.168.5.0
+ network 192.168.6.0</pre>
+              </div>
+              <div class="cli-box">
+                <div class="cli-toolbar">
+                  <span>Switch0 · Switch1</span>
+                  <button type="button" class="copy-btn" data-copy-target="s2CliSw">Copier</button>
+                </div>
+<pre id="s2CliSw">! Switch0
+interface FastEthernet0/1
+ switchport access vlan 2
+ switchport mode access
+interface FastEthernet0/2
+ switchport access vlan 2
+ switchport mode access
+interface GigabitEthernet0/1
+ switchport mode trunk
+
+! Switch1
+interface FastEthernet0/1
+ switchport access vlan 6
+ switchport mode access
+interface GigabitEthernet0/1
+ switchport mode trunk</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="e5-panel hidden" data-e5-panel="tests">
+            <div class="e5-checks-grid">
+              <div>
+                <h4>Tests de validation à montrer en direct</h4>
+                <ul class="check-list">
+                  <li><code>ipconfig</code> sur Laptop4 (VLAN 6) → Adresse <code>192.168.6.x</code> et passerelle <code>192.168.6.254</code>, reçues du serveur <code>192.168.2.1</code> situé 4 équipements plus loin.</li>
+                  <li><code>show ip route</code> sur Router0 → Routes <code>R</code> (RIPv2) vers <code>192.168.2.0</code> à <code>192.168.5.0</code>.</li>
+                  <li><code>tracert 192.168.2.1</code> depuis Laptop4 → Le chemin passe par <code>192.168.6.254</code>, <code>1.1.3.1</code>, <code>1.1.2.1</code> et <code>1.1.1.1</code> avant d'atteindre le serveur.</li>
+                  <li><code>ping</code> de Laptop1 (VLAN 3) vers Laptop4 (VLAN 6) → Réponses reçues : les deux extrémités du réseau communiquent.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Axes d'amélioration</h4>
+                <ul class="check-list">
+                  <li><strong>Configuration à nettoyer :</strong> Multilayer Switch2 contient une <code>interface Vlan4</code> sans adresse IP, restée d'un essai : elle peut être supprimée.</li>
+                  <li><strong>Annonces RIP :</strong> chaque équipement annonce les 5 réseaux ; il suffit d'annoncer les réseaux directement connectés.</li>
+                  <li><strong>Point de panne :</strong> les équipements sont reliés en chaîne : si Multilayer Switch1 tombe, les VLAN 4, 5 et 6 perdent l'accès au serveur DHCP. Un lien supplémentaire ou une redondance HSRP réduirait ce risque.</li>
+                  <li><strong>Nommage :</strong> les équipements ont gardé leur nom par défaut (<code>Switch</code>, <code>Router</code>) : leur donner un <code>hostname</code> clair.</li>
+                  <li><strong>Liens routés :</strong> passer en <code>/30</code> au lieu de <code>/24</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="e5-panel hidden" data-e5-panel="oral">
+            <div class="e5-checks-grid">
+              <div>
+                <h4>Plan d'exposé (5 minutes)</h4>
+                <ol class="oral-steps">
+                  <li><strong>Besoin (45 s) :</strong> 5 services à raccorder, chacun dans son VLAN, avec un adressage automatique.</li>
+                  <li><strong>Solution (1 min) :</strong> un serveur DHCP unique dans le VLAN 2, un relais <code>ip helper-address</code> sur chaque passerelle, RIPv2 entre les équipements.</li>
+                  <li><strong>Démo Packet Tracer (2 min) :</strong> <code>ipconfig</code> sur Laptop4, <code>tracert</code> vers le serveur, <code>ping</code> de Laptop1 vers Laptop4.</li>
+                  <li><strong>Limites (1 min 15) :</strong> chaîne sans redondance, interface Vlan4 à nettoyer, nommage des équipements.</li>
+                </ol>
+              </div>
+              <div>
+                <h4>Questions probables du jury</h4>
+                <div class="qa-list">
+                  <div class="qa-item">
+                    <strong>Comment Laptop4 obtient-il une adresse alors que le serveur est loin ?</strong>
+                    <span>Sa demande ne peut pas sortir du VLAN 6. Router0 la récupère grâce à <code>ip helper-address 192.168.2.1</code> et la transmet directement au serveur, qui répond avec une adresse du VLAN 6.</span>
+                  </div>
+                  <div class="qa-item">
+                    <strong>Pourquoi le VLAN 6 passe par un routeur ?</strong>
+                    <span>Router0 n'a qu'un câble vers Switch1 : ce câble est un trunk et le routeur crée une sous-interface <code>g0/1.6</code> pour le VLAN 6 (<code>encapsulation dot1Q 6</code>).</span>
+                  </div>
+                  <div class="qa-item">
+                    <strong>Que montre le <code>tracert</code> ?</strong>
+                    <span>La liste des équipements traversés pour atteindre le serveur : cela prouve que le routage RIPv2 fonctionne de bout en bout.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc-links">
+            <a class="btn btn-primary" href="./documents/Fiche_E5_Situation2_Reseau_5_VLAN.html" target="_blank" rel="noopener">Ouvrir la Fiche E5 · Situation 2 (PDF / Imprimer)</a>
+            <a class="btn btn-secondary" href="./maquettes/14%2012%202026.pkt" download="E5_Situation2_Reseau_5VLAN_L3.pkt">Télécharger E5_Situation2_Reseau_5VLAN_L3.pkt</a>
+            <a class="btn btn-secondary" href="./documents/Fiche_realisation_E5_Situation2_Reseau_5_VLAN.docx" download>Fiche complète (.docx)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Mateo Araujo</strong> · BTS SIO option SISR · INSTA CFA Paris
+      </div>
+      <div class="footer-meta">
+        26 maquettes Cisco uniques (24 <code>.pkt</code> + 2 <code>.pka</code>) · 16 topologies documentées · Décembre 2026
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DETAIL MAQUETTE -->
+  <div class="modal-backdrop hidden" id="maquetteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges" id="modalBadges"></div>
+          <h2 id="modalTitle">Titre de la maquette</h2>
+          <p class="modal-sub" id="modalSub"></p>
+        </div>
+        <button type="button" class="icon-btn modal-close" id="modalClose" aria-label="Fermer">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX IMAGES E5 -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu de l'image">
+    <button type="button" class="icon-btn lightbox-close" id="lightboxClose" aria-label="Fermer">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <img id="lightboxImg" src="" alt="" />
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
