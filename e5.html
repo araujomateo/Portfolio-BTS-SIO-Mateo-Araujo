@@ -46,7 +46,7 @@
     <section class="section" id="epreuve-e5">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">Épreuve E5 · Situation 1 · BTS Blanc · Réalisation professionnelle</span>
+          <span class="section-tag">Épreuve E5 · Mission 1 · BTS Blanc · Réalisation professionnelle</span>
           <h2>Serveur DHCP centralisé en architecture multi-VLAN</h2>
           <p>
             PME fictive « INSTA » (25 salariés, 22 postes Windows 11, 3 services segmentés).
@@ -312,7 +312,8 @@ router rip
           <div class="doc-links">
             <a class="btn btn-primary" href="./documents/Fiche_E5_INSTA_DHCP_Multi_VLAN.html" target="_blank" rel="noopener">Ouvrir la Fiche E5 (PDF / Imprimer)</a>
             <a class="btn btn-secondary" href="./maquettes/E5_INSTA_DHCP_Multi_VLAN_L3.pkt" download>Télécharger E5_INSTA_DHCP_Multi_VLAN_L3.pkt</a>
-            <a class="btn btn-secondary" href="./documents/Fiche_realisation_serveur_DHCP.docx" download>Fiche complète (.docx)</a>
+            <a class="btn btn-secondary" href="./documents/Fiche_realisation_E5_Mission1_Serveur_DHCP.pdf" target="_blank" rel="noopener">Fiche complète (PDF)</a>
+            <a class="btn btn-secondary" href="./documents/Fiche_realisation_E5_Mission1_Serveur_DHCP.docx" download>Fiche complète (.docx)</a>
           </div>
         </div>
       </div>
@@ -322,10 +323,10 @@ router rip
     <section class="section section-alt" id="epreuve-e5-situation-2">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">Épreuve E5 · Situation 2 · Support et mise à disposition de services</span>
+          <span class="section-tag">Épreuve E5 · Mission 2 · Support et mise à disposition de services</span>
           <h2>Extension du réseau à 5 services avec adressage automatique</h2>
           <p>
-            Réalisation basée sur la maquette <code>E5_Situation2_Reseau_5VLAN_L3.pkt</code> (TP du 14/12/2026) : 3 switchs multicouches 3560, 1 routeur 2901, 2 switchs 2960, 1 serveur DHCP et 5 portables.
+            Réalisation basée sur la maquette <code>E5_Mission2_Reseau_5VLAN_L3.pkt</code> (TP du 14/12/2026) : 3 switchs multicouches 3560, 1 routeur 2901, 2 switchs 2960, 1 serveur DHCP et 5 portables.
             Chaque service a son propre VLAN (2 à 6) et tous les postes reçoivent automatiquement leur
             configuration réseau depuis un serveur DHCP unique, même s'il se trouve à l'autre bout du réseau.
           </p>
@@ -335,7 +336,7 @@ router rip
           <div class="e5-diagram-head">
             <div>
               <strong>Topologie complète</strong>
-              <span><code>E5_Situation2_Reseau_5VLAN_L3.pkt</code> · Cisco Packet Tracer 9.0.1</span>
+              <span><code>E5_Mission2_Reseau_5VLAN_L3.pkt</code> · Cisco Packet Tracer 9.0.1</span>
             </div>
             <div class="badge-row">
               <span class="badge badge-cyan">3 Switchs L3 · RIPv2</span>
@@ -376,7 +377,7 @@ router rip
         </div>
 
         <div class="e5-card">
-          <div class="e5-tabs" role="tablist" aria-label="Détails de la situation 2">
+          <div class="e5-tabs" role="tablist" aria-label="Détails de la mission 2">
             <button type="button" class="e5-tab active" data-e5-tab="plan" role="tab" aria-selected="true">Plan d'adressage &amp; Synthèse</button>
             <button type="button" class="e5-tab" data-e5-tab="cli" role="tab" aria-selected="false">Configs Cisco IOS</button>
             <button type="button" class="e5-tab" data-e5-tab="tests" role="tab" aria-selected="false">Tests &amp; Évolutions</button>
@@ -419,7 +420,7 @@ router rip
               </table>
             </div>
             <p class="e5-honest-note">
-              <strong>Différence avec la situation 1 :</strong> ici le serveur DHCP doit servir des postes situés jusqu'à
+              <strong>Différence avec la mission 1 :</strong> ici le serveur DHCP doit servir des postes situés jusqu'à
               4 équipements plus loin (Laptop4 dans le VLAN 6), à travers une chaîne de 3 switchs multicouches et un routeur.
             </p>
           </div>
@@ -610,9 +611,10 @@ interface GigabitEthernet0/1
           </div>
 
           <div class="doc-links">
-            <a class="btn btn-primary" href="./documents/Fiche_E5_Situation2_Reseau_5_VLAN.html" target="_blank" rel="noopener">Ouvrir la Fiche E5 · Situation 2 (PDF / Imprimer)</a>
-            <a class="btn btn-secondary" href="./maquettes/14%2012%202026.pkt" download="E5_Situation2_Reseau_5VLAN_L3.pkt">Télécharger E5_Situation2_Reseau_5VLAN_L3.pkt</a>
-            <a class="btn btn-secondary" href="./documents/Fiche_realisation_E5_Situation2_Reseau_5_VLAN.docx" download>Fiche complète (.docx)</a>
+            <a class="btn btn-primary" href="./documents/Fiche_E5_Mission2_Reseau_5_VLAN.html" target="_blank" rel="noopener">Ouvrir la Fiche E5 · Mission 2 (PDF / Imprimer)</a>
+            <a class="btn btn-secondary" href="./maquettes/14%2012%202026.pkt" download="E5_Mission2_Reseau_5VLAN_L3.pkt">Télécharger E5_Mission2_Reseau_5VLAN_L3.pkt</a>
+            <a class="btn btn-secondary" href="./documents/Fiche_realisation_E5_Mission2_Reseau_5_VLAN.pdf" target="_blank" rel="noopener">Fiche complète (PDF)</a>
+            <a class="btn btn-secondary" href="./documents/Fiche_realisation_E5_Mission2_Reseau_5_VLAN.docx" download>Fiche complète (.docx)</a>
           </div>
         </div>
       </div>

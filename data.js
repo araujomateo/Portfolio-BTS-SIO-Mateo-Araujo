@@ -6,7 +6,7 @@ const MAQUETTES = [
     id: "14-12-2026",
     title: "Architecture hybride 3 Switchs L3 + Routeur (5 VLANs)",
     file: "14 12 2026.pkt",
-    proName: "E5_Situation2_Reseau_5VLAN_L3.pkt",
+    proName: "E5_Mission2_Reseau_5VLAN_L3.pkt",
     ext: "pkt",
     date: "2026-12-14",
     displayDate: "14/12/2026 · 17:38",
