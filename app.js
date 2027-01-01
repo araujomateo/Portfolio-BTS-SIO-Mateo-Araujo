@@ -211,7 +211,6 @@
       const haystack = [
         m.title,
         m.proName || m.file,
-        m.origin,
         m.summary,
         m.tags.join(" "),
         (m.vlans || []).map(v => "vlan " + v).join(" "),
@@ -284,7 +283,6 @@
         <td><code>${esc(m.displayDate.split(" ")[0])}</code></td>
         <td>
           <span class="badge">${esc("." + m.ext)}</span>
-          <span class="table-file">${esc(m.origin)}</span>
         </td>
         <td>
           <div class="badge-row">
@@ -309,7 +307,7 @@
       ...m.tags.map(t => `<span class="${badgeClass(t)}">${esc(t)}</span>`)
     ].join("");
     els.modalTitle.textContent = m.title;
-    els.modalSub.textContent = `${m.proName || m.file} · ${m.displayDate} · ${formatSize(m.sizeBytes)} · Origine : ${m.origin}`;
+    els.modalSub.textContent = `${m.proName || m.file} · ${m.displayDate} · ${formatSize(m.sizeBytes)}`;
 
     const parts = [];
 

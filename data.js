@@ -1,10 +1,10 @@
 /* Inventaire exhaustif des 26 maquettes Cisco Packet Tracer uniques de Mateo Araujo
- * (30 fichiers trouvés sur le poste, 3 doublons exacts SHA-256 écartés)
+ * (26 maquettes uniques)
  */
 const MAQUETTES = [
   {
     id: "14-12-2026",
-    title: "Architecture hybride 3 Switchs L3 + Routeur (5 VLANs)",
+    title: "Architecture hybride 3 Switchs L3 + Routeur (5 VLAN)",
     file: "14 12 2026.pkt",
     proName: "E5_Mission2_Reseau_5VLAN_L3.pkt",
     ext: "pkt",
@@ -92,7 +92,7 @@ interface g0/1.6
     origin: "Desktop",
     status: "raw",
     tags: ["À documenter"],
-    summary: "Première sauvegarde enregistrée sur le Bureau le 21 décembre 2026 (nom provisoire). Fichier chiffré Packet Tracer 9.0.1 prêt à être ouvert ou renommé pour l'archivage E5.",
+    summary: "Maquette du TP du 21/12/2026. Description à compléter.",
     addressing: [],
     topology: null,
     cli: null
@@ -111,7 +111,7 @@ interface g0/1.6
     sourceNote: "TP 30-11-2026.txt",
     tags: ["RIPv2", "DHCP", "VLAN"],
     vlans: [2, 3, 4],
-    summary: "Topologie à 3 routeurs (R0, R1, R2) et 3 switchs gérant les VLANs 2, 3 et 4 avec ajout explicite du VLAN 3 sur les trunks (allowed vlan add 3), relais DHCP vers 192.168.3.1 et RIPv2.",
+    summary: "Topologie à 3 routeurs (R0, R1, R2) et 3 switchs gérant les VLAN 2, 3 et 4 avec ajout explicite du VLAN 3 sur les trunks (allowed vlan add 3), relais DHCP vers 192.168.3.1 et RIPv2.",
     addressing: [
       { device: "R0", iface: "g0/1.2 / g0/1.3", ip: "192.168.2.254 / .3.254 (/24)", note: "Relay → 192.168.3.1" },
       { device: "R0 ↔ R1", iface: "g0/0 ↔ g0/0", ip: "1.1.1.1 ↔ 1.1.1.2 (/24)", note: "RIPv2" },
@@ -177,7 +177,7 @@ router rip
     sourceNote: "7-12-2026 2.txt",
     tags: ["L3", "RIPv2", "DHCP", "VLAN"],
     vlans: [7, 8, 9, 10, 20],
-    summary: "Maquette retenue pour l'épreuve E6 : 2 switchs multicouches, un routeur en Router-on-a-Stick (VLANs 9 et 10), 3 switchs d'accès en trunk, un VLAN 20 avec borne Wi-Fi et sniffer, RIPv2 et un serveur DHCP unique (192.168.7.1) pour les 5 VLAN.",
+    summary: "Maquette retenue pour l'épreuve E6 : 2 switchs multicouches, un routeur en Router-on-a-Stick (VLAN 9 et 10), 3 switchs d'accès en trunk, un VLAN 20 avec borne Wi-Fi et sniffer, RIPv2 et un serveur DHCP unique (192.168.7.1) pour les 5 VLAN.",
     addressing: [
       { device: "sw0 L3", iface: "VLAN 7", ip: "192.168.7.254/24", note: "Relay → 192.168.7.1" },
       { device: "sw0 L3 ↔ sw1 L3", iface: "g0/2 ↔ g0/2", ip: "1.1.1.1 ↔ 1.1.1.2 (/24)", note: "Lien routé" },
@@ -233,7 +233,7 @@ int g0/0.10
   },
   {
     id: "7-12-2026",
-    title: "TP 07/12 (v1) — 2 Switchs L3 (VLANs 7 & 8)",
+    title: "TP 07/12 (v1) — 2 Switchs L3 (VLAN 7 & 8)",
     file: "7 12 2026.pkt",
     proName: "TP_2026-12-07_Switchs_L3_VLAN7-8.pkt",
     ext: "pkt",
@@ -315,7 +315,7 @@ int vlan 8
     sourceNote: "16 11 2026.txt",
     tags: ["E5", "L3", "RIPv2", "DHCP", "VLAN"],
     vlans: [10, 11, 12],
-    summary: "Architecture de référence retenue pour l'épreuve E5 (BTS blanc) : 3 commutateurs multicouches interconnectés en /30 (172.16.0.252/30 et 172.16.10.252/30), RIPv2 et relais DHCP centralisé vers 192.168.10.10 (VLANs 10, 11, 12). Fichier renommé pour la présentation (source : 16-11-2026.pkt).",
+    summary: "Architecture de référence retenue pour l'épreuve E5 (BTS blanc) : 3 commutateurs multicouches interconnectés en /30 (172.16.0.252/30 et 172.16.10.252/30), RIPv2 et relais DHCP centralisé vers 192.168.10.10 (VLAN 10, 11, 12).",
     addressing: [
       { device: "sw0 L3", iface: "VLAN 10 (f0/1–5)", ip: "192.168.10.254/24", note: "Serveur DHCP 192.168.10.10" },
       { device: "sw0 L3 ↔ sw1 L3", iface: "g0/1 ↔ g0/1", ip: "172.16.0.254 ↔ .253 (/30)", note: "Lien point-à-point RIPv2" },
@@ -381,7 +381,7 @@ router rip
   },
   {
     id: "16-11-26-dl",
-    title: "TP 16/11 — Fichier de départ (Downloads)",
+    title: "TP 16/11 — Fichier de départ",
     file: "16 11 26.pkt",
     proName: "TP_2026-11-16_Fichier_de_depart.pkt",
     ext: "pkt",
@@ -391,14 +391,14 @@ router rip
     origin: "Downloads",
     status: "raw",
     tags: ["À documenter"],
-    summary: "Version initiale téléchargée en début de séance du 16/11/2026 (distincte de E5_INSTA_DHCP_Multi_VLAN_L3.pkt par son empreinte SHA-256). Binaire chiffré Packet Tracer 9.0.1.",
+    summary: "Version de départ du TP du 16/11/2026, utilisée comme base pour la maquette de la mission E5.",
     addressing: [],
     topology: null,
     cli: null
   },
   {
     id: "tp-9-11-2026",
-    title: "TP 09/11 — Switch L2 + 2 Switchs L3 (VLANs 10–13)",
+    title: "TP 09/11 — Switch L2 + 2 Switchs L3 (VLAN 10–13)",
     file: "TP 9-11-2026.pkt",
     proName: "TP_2026-11-09_Switchs_L3_VLAN10-13.pkt",
     ext: "pkt",
@@ -410,7 +410,7 @@ router rip
     sourceNote: "8-11-2026.txt",
     tags: ["L3", "RIPv2", "DHCP", "VLAN"],
     vlans: [10, 11, 12, 13],
-    summary: "Architecture multi-VLAN avec sw0 (accès VLANs 10, 11, 13 en trunk vers sw0 L3) et sw1 L3 hébergeant le VLAN 12 et le serveur DHCP 192.168.12.1. Routage dynamique RIPv2.",
+    summary: "Architecture multi-VLAN avec sw0 (accès VLAN 10, 11, 13 en trunk vers sw0 L3) et sw1 L3 hébergeant le VLAN 12 et le serveur DHCP 192.168.12.1. Routage dynamique RIPv2.",
     addressing: [
       { device: "sw0 L3", iface: "VLAN 10 / 11 / 13", ip: "192.168.10 / .11 / .13.254 (/24)", note: "Relay → 192.168.12.1" },
       { device: "sw0 L3 ↔ sw1 L3", iface: "g0/1 ↔ g0/1", ip: "1.1.1.1 ↔ 1.1.1.2 (/8)", note: "Lien routé RIPv2" },
@@ -501,7 +501,7 @@ Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)`
   },
   {
     id: "2-11-2026-tp2",
-    title: "TP 02/11 (TP 2) — L3 + L2 + Routeur R0 (VLANs 2 à 6)",
+    title: "TP 02/11 (TP 2) — L3 + L2 + Routeur R0 (VLAN 2 à 6)",
     file: "2-11-2026 TP 2.pkt",
     proName: "TP_2026-11-02_TP2_L3_Routeur_VLAN2-6.pkt",
     ext: "pkt",
@@ -513,7 +513,7 @@ Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)`
     sourceNote: "2-11-2026.txt (TP 2)",
     tags: ["L3", "RIPv2", "DHCP", "VLAN"],
     vlans: [2, 3, 4, 5, 6],
-    summary: "Architecture complète mêlant SVI sur sw0 L3 (VLANs 2, 4, 5, 6) et sous-interface dot1Q sur R0 (VLAN 3). Commutation trunk multi-switchs et relais DHCP centralisé vers 192.168.6.1.",
+    summary: "Architecture complète mêlant SVI sur sw0 L3 (VLAN 2, 4, 5, 6) et sous-interface dot1Q sur R0 (VLAN 3). Commutation trunk multi-switchs et relais DHCP centralisé vers 192.168.6.1.",
     addressing: [
       { device: "sw0 L3", iface: "VLAN 2 / 4 / 5 / 6", ip: "192.168.2/.4/.5/.6.254", note: "Relay → 192.168.6.1" },
       { device: "sw0 L3 ↔ R0", iface: "g0/1 ↔ g0/1", ip: "1.1.1.1 ↔ 1.1.1.2 (/8)", note: "Lien routé RIPv2" },
@@ -569,7 +569,7 @@ int g0/0.3
     origin: "Desktop\\cours\\informatique\\packet tracer",
     status: "raw",
     tags: ["À documenter"],
-    summary: "Sauvegarde intermédiaire enregistrée entre le TP 1 (OSPF) et le TP 2 (RIPv2 multi-L3) du 02/11/2026. Binaire chiffré Packet Tracer 9.0.1.",
+    summary: "Version intermédiaire du 02/11/2026, entre le TP 1 (OSPF) et le TP 2 (RIPv2 multi-L3).",
     addressing: [],
     topology: null,
     cli: null
@@ -625,7 +625,7 @@ router ospf 1
   },
   {
     id: "26-10-26-dl",
-    title: "TP 26/10 — Variante / suite (Downloads)",
+    title: "TP 26/10 — Variante / suite",
     file: "26 10 26 - 1 (suite-dl).pkt",
     proName: "TP_2026-10-26_InterVLAN_suite.pkt",
     ext: "pkt",
@@ -635,14 +635,14 @@ router ospf 1
     origin: "Downloads (fichier original : 26 10 26 - 1.pkt)",
     status: "raw",
     tags: ["À documenter"],
-    summary: "Copie distincte (hash SHA-256 différent) sauvegardée plus tard dans la journée du 26/10/2026 dans Téléchargements. Renommée localement pour éviter l'écrasement de la version du dossier packet tracer.",
+    summary: "Suite du TP du 26/10/2026 sur l'inter-VLAN et le relais DHCP, enregistrée plus tard dans la journée.",
     addressing: [],
     topology: null,
     cli: null
   },
   {
     id: "26-10-26-1",
-    title: "TP 26/10 — Inter-VLAN (VLANs 8 & 9) & Relais DHCP",
+    title: "TP 26/10 — Inter-VLAN (VLAN 8 & 9) & Relais DHCP",
     file: "26 10 26 - 1.pkt",
     proName: "TP_2026-10-26_InterVLAN_Relais_DHCP.pkt",
     ext: "pkt",
@@ -654,7 +654,7 @@ router ospf 1
     sourceNote: "26 10 2026.txt",
     tags: ["RIPv2", "DHCP", "VLAN"],
     vlans: [8, 9],
-    summary: "Deux sites reliés par les routeurs R0 et R1 (1.1.1.0/8) avec sous-interfaces 802.1Q pour les VLANs 8 et 9, relais DHCP vers 192.168.8.2 et RIPv2.",
+    summary: "Deux sites reliés par les routeurs R0 et R1 (1.1.1.0/8) avec sous-interfaces 802.1Q pour les VLAN 8 et 9, relais DHCP vers 192.168.8.2 et RIPv2.",
     addressing: [
       { device: "R0", iface: "g0/0.8 (dot1Q 8)", ip: "192.168.8.254/24", note: "Relay → 192.168.8.2" },
       { device: "R0 ↔ R1", iface: "g0/1 ↔ g0/1", ip: "1.1.1.1 ↔ 1.1.1.2 (/8)", note: "Lien RIPv2" },
@@ -690,7 +690,7 @@ router rip
   },
   {
     id: "19-10-26-2",
-    title: "TP 19/10 (TP 2) — 3 Routeurs (VLANs 20, 21, 22)",
+    title: "TP 19/10 (TP 2) — 3 Routeurs (VLAN 20, 21, 22)",
     file: "19 10 26 - 2.pkt",
     proName: "TP_2026-10-19_TP2_3_Routeurs.pkt",
     ext: "pkt",
@@ -702,7 +702,7 @@ router rip
     sourceNote: "TP 19-10-2026.txt (TP 2)",
     tags: ["RIPv2", "DHCP", "VLAN"],
     vlans: [20, 21, 22],
-    summary: "Trois sites en ligne (R0, R1, R2) portant respectivement les VLANs 20, 21 et 22, interconnectés via 1.1.1.0/8 et 2.1.1.0/8. Relais DHCP unique vers 192.168.20.2.",
+    summary: "Trois sites en ligne (R0, R1, R2) portant respectivement les VLAN 20, 21 et 22, interconnectés via 1.1.1.0/8 et 2.1.1.0/8. Relais DHCP unique vers 192.168.20.2.",
     addressing: [
       { device: "R0", iface: "g0/0.20 (dot1Q 20)", ip: "192.168.20.254/24", note: "Relay → 192.168.20.2" },
       { device: "R0 ↔ R1", iface: "g0/1 ↔ g0/1", ip: "1.1.1.1 ↔ 1.1.1.2 (/8)", note: "RIPv2" },
@@ -793,7 +793,7 @@ router rip
   },
   {
     id: "cours-19-10-2026",
-    title: "Cours 19/10 — VLANs 15, 16, 17 & Relais DHCP",
+    title: "Cours 19/10 — VLAN 15, 16, 17 & Relais DHCP",
     file: "cours 19-10-2026.pkt",
     proName: "Cours_2026-10-19_Relais_DHCP.pkt",
     ext: "pkt",
@@ -805,7 +805,7 @@ router rip
     sourceNote: "TP 19-10-2026.txt (TP 1)",
     tags: ["RIPv2", "DHCP", "VLAN"],
     vlans: [15, 16, 17],
-    summary: "Premier cours sur le relais DHCP (ip helper-address) : les VLANs 15 et 16 derrière R0 récupèrent leurs baux IP depuis le serveur DHCP situé dans le VLAN 17 (192.168.17.2) derrière R1.",
+    summary: "Premier cours sur le relais DHCP (ip helper-address) : les VLAN 15 et 16 derrière R0 récupèrent leurs baux IP depuis le serveur DHCP situé dans le VLAN 17 (192.168.17.2) derrière R1.",
     addressing: [
       { device: "R0", iface: "g0/0.15 / g0/0.16", ip: "192.168.15.254 / .16.254", note: "Relay → 192.168.17.2" },
       { device: "R0 ↔ R1", iface: "g0/1 ↔ g0/1", ip: "1.1.1.1 ↔ 1.1.1.2 (/8)", note: "RIPv2" },
@@ -844,7 +844,7 @@ router rip
   },
   {
     id: "19-10-26-1-dl",
-    title: "TP 19/10 — Fichier de départ (Downloads)",
+    title: "TP 19/10 — Fichier de départ",
     file: "19 10 26 - 1.pkt",
     proName: "TP_2026-10-19_Fichier_de_depart.pkt",
     ext: "pkt",
@@ -854,14 +854,14 @@ router rip
     origin: "Downloads",
     status: "raw",
     tags: ["À documenter"],
-    summary: "Version initiale sauvegardée 6 minutes avant Cours_2026-10-19_Relais_DHCP.pkt (hash SHA-256 distinct). Fichier binaire chiffré Packet Tracer 9.0.1.",
+    summary: "Version de départ du cours du 19/10/2026 sur le relais DHCP.",
     addressing: [],
     topology: null,
     cli: null
   },
   {
     id: "tp-12-10-2026",
-    title: "TP 12/10 (TP 1) — 3 Switchs, 2 Routeurs (VLANs 2–4)",
+    title: "TP 12/10 (TP 1) — 3 Switchs, 2 Routeurs (VLAN 2–4)",
     file: "TP 12-10-2026.pkt",
     proName: "TP_2026-10-12_TP1_Switchs_Routeurs.pkt",
     ext: "pkt",
@@ -873,7 +873,7 @@ router rip
     sourceNote: "cours.txt (CORRECTION TP 1)",
     tags: ["RIPv2", "VLAN"],
     vlans: [2, 3, 4],
-    summary: "Correction du TP 1 du 12/10 : trois switchs (sw0/sw1/sw2) portant les VLANs 2, 3 et 4 reliés à deux routeurs (R0, R1) interconnectés en /30 (172.16.0.252/30) avec routage RIPv2.",
+    summary: "Correction du TP 1 du 12/10 : trois switchs (sw0/sw1/sw2) portant les VLAN 2, 3 et 4 reliés à deux routeurs (R0, R1) interconnectés en /30 (172.16.0.252/30) avec routage RIPv2.",
     addressing: [
       { device: "R0", iface: "g0/0.2 / g0/1.3", ip: "192.168.2.254 / .3.254", note: "VLAN 2 & VLAN 3" },
       { device: "R0 ↔ R1", iface: "g0/1 ↔ g0/2", ip: "172.16.0.254 ↔ .253 (/30)", note: "Lien RIPv2" },
@@ -912,7 +912,7 @@ router rip
   },
   {
     id: "tp-2-12-10-2026",
-    title: "TP 12/10 (TP 2) — 3 Routeurs en chaîne (VLANs 5 & 6)",
+    title: "TP 12/10 (TP 2) — 3 Routeurs en chaîne (VLAN 5 & 6)",
     file: "TP 2 12-10-2026.pkt",
     proName: "TP_2026-10-12_TP2_Routeurs_en_chaine.pkt",
     ext: "pkt",
@@ -924,7 +924,7 @@ router rip
     sourceNote: "cours.txt (CORRECTION TP 2)",
     tags: ["RIPv2", "VLAN"],
     vlans: [5, 6],
-    summary: "Correction du TP 2 du 12/10 : 3 routeurs (R0 — R1 — R2) reliés par deux liens /30 (172.16.0.0/30 et 172.16.1.0/30), desservant les VLANs 5 et 6 avec RIPv2.",
+    summary: "Correction du TP 2 du 12/10 : 3 routeurs (R0 — R1 — R2) reliés par deux liens /30 (172.16.0.0/30 et 172.16.1.0/30), desservant les VLAN 5 et 6 avec RIPv2.",
     addressing: [
       { device: "R0", iface: "g0/0.5 (dot1Q 5)", ip: "192.168.5.254/24", note: "VLAN 5" },
       { device: "R0 ↔ R1", iface: "g0/1 ↔ g0/1", ip: "172.16.0.254 ↔ .253 (/30)", note: "RIPv2" },
@@ -962,7 +962,7 @@ router rip
   },
   {
     id: "12-10-26-2-0",
-    title: "TP 12/10 — Sauvegarde 2.0 (Downloads)",
+    title: "TP 12/10 — Sauvegarde 2.0",
     file: "12 10 26 - 2 0.pkt",
     proName: "TP_2026-10-12_Sauvegarde.pkt",
     ext: "pkt",
@@ -972,7 +972,7 @@ router rip
     origin: "Downloads",
     status: "raw",
     tags: ["À documenter"],
-    summary: "Sauvegarde de l'après-midi du 12/10/2026 précédant les corrections finales TP_2026-10-12_TP1_Switchs_Routeurs.pkt et TP_2026-10-12_TP2_Routeurs_en_chaine.pkt. Binaire chiffré Packet Tracer 9.0.1.",
+    summary: "Version intermédiaire du 12/10/2026, avant les versions finales du TP 1 et du TP 2.",
     addressing: [],
     topology: null,
     cli: null
@@ -991,7 +991,7 @@ router rip
     sourceNote: "cours + TP 1 et 2 du 12-6-2026.txt",
     tags: ["RIPv2", "VLAN"],
     vlans: [10, 11, 12],
-    summary: "Base de cours d'octobre 2026 : Router-on-a-Stick sur R0 (VLANs 10 et 11, variante VLAN 2 dans cours.txt), interconnexion vers R1 (172.16.0.0/30) et sous-réseau 192.168.12.0/24 via RIPv2.",
+    summary: "Base de cours d'octobre 2026 : Router-on-a-Stick sur R0 (VLAN 10 et 11), interconnexion vers R1 (172.16.0.0/30) et sous-réseau 192.168.12.0/24 via RIPv2.",
     addressing: [
       { device: "R0", iface: "g0/0.10 / g0/0.11", ip: "192.168.10.254 / .11.254", note: "Router-on-a-Stick" },
       { device: "R0 ↔ R1", iface: "g0/1 ↔ g0/1", ip: "172.16.0.253/30", note: "Lien RIPv2" },
@@ -1026,7 +1026,7 @@ router rip
   },
   {
     id: "12-01-26-1",
-    title: "Cours 12/10 — Brouillon initial (Downloads)",
+    title: "Cours 12/10 — Brouillon initial",
     file: "12 01 26 - 1.pkt",
     proName: "Cours_2026-10-12_Brouillon.pkt",
     ext: "pkt",
@@ -1036,7 +1036,7 @@ router rip
     origin: "Downloads",
     status: "raw",
     tags: ["À documenter"],
-    summary: "Enregistré 2 minutes avant Cours_2026-10-12_InterVLAN_RIPv2.pkt (le nom « 12 01 26 » correspond à la séance du 12/10/2026 avec inversion jour/mois). Binaire chiffré Packet Tracer 9.0.1.",
+    summary: "Premier brouillon de la séance du 12/10/2026, juste avant la version finale du cours sur l'inter-VLAN et RIPv2.",
     addressing: [],
     topology: null,
     cli: null
@@ -1053,7 +1053,7 @@ router rip
     origin: "Desktop",
     status: "raw",
     tags: ["À documenter"],
-    summary: "Plus ancienne maquette présente sur le poste (09/10/2026, 104 Ko — la plus lourde en .pkt). Enregistrée le lendemain de la note « code routeur et switch.txt » (VLANs 2 & 3, Router-on-a-Stick), mais non reliée explicitement.",
+    summary: "Ma première maquette, réalisée le 09/10/2026 : premiers essais de VLAN et de configuration de routeur et de switch.",
     addressing: [],
     topology: null,
     cli: null

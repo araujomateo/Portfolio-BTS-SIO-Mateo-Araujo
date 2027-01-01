@@ -246,7 +246,7 @@
       </div>
       <div>
         <h3>Mission confiée</h3>
-        <p>Mettre en place un <strong>service DHCP centralisé unique</strong> capable de distribuer automatiquement la configuration IPv4 à l'ensemble des VLANs distants grâce au mécanisme de <strong>relais DHCP (<code>ip helper-address</code>)</strong> et au routage inter-VLAN sur commutateurs de niveau 3.</p>
+        <p>Mettre en place un <strong>service DHCP centralisé unique</strong> capable de distribuer automatiquement la configuration IPv4 à l'ensemble des VLAN distants grâce au mécanisme de <strong>relais DHCP (<code>ip helper-address</code>)</strong> et au routage inter-VLAN sur commutateurs de niveau 3.</p>
         <h3>Contraintes retenues</h3>
         <ul>
           <li>Budget nul : réutilisation du serveur déjà présent dans le VLAN 10.</li>
@@ -257,7 +257,7 @@
     </div>
 
     <h2>2. Architecture réseau retenue (maquette <code>E5_INSTA_DHCP_Multi_VLAN_L3.pkt</code>)</h2>
-    <p>L'architecture repose sur <strong>trois commutateurs multicouches (Switchs L3)</strong> avec routage IP activé (<code>ip routing</code>), interconnectés par des liens point-à-point <code>/30</code> en <strong>RIPv2</strong>. Le serveur DHCP unique est hébergé dans le <strong>VLAN 10</strong> ; les requêtes broadcast DHCP des VLANs 11 et 12 sont relayées en unicast par leurs SVI respectives via <code>ip helper-address 192.168.10.10</code>.</p>
+    <p>L'architecture repose sur <strong>trois commutateurs multicouches (Switchs L3)</strong> avec routage IP activé (<code>ip routing</code>), interconnectés par des liens point-à-point <code>/30</code> en <strong>RIPv2</strong>. Le serveur DHCP unique est hébergé dans le <strong>VLAN 10</strong> ; les requêtes broadcast DHCP des VLAN 11 et 12 sont relayées en unicast par leurs SVI respectives via <code>ip helper-address 192.168.10.10</code>.</p>
 
     <div class="diagram-box">
       <svg viewBox="0 0 760 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture E5 E5_INSTA_DHCP_Multi_VLAN_L3.pkt">
