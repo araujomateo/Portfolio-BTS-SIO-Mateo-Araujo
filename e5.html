@@ -51,7 +51,7 @@
         </div>
         <div class="doc-links">
           <a class="btn btn-secondary" href="#r1">Réalisation 1 · Serveur DHCP centralisé (3 VLAN)</a>
-          <a class="btn btn-secondary" href="#r2">Réalisation 2 · Raccordement de 5 services + diagnostic</a>
+          <a class="btn btn-secondary" href="#r2">Réalisation 2 · 5 VLAN qui communiquent entre eux (routage inter-VLAN)</a>
         </div>
       </div>
     </section>
@@ -268,7 +268,7 @@ Service DHCP : activé (On)</pre>
         <div class="real-head">
           <div>
             <span class="section-tag">E5 · Réalisation 2 · 14/12/2026</span>
-            <h2>Raccordement de cinq services et procédure de diagnostic d&#x27;un poste sans adresse</h2>
+            <h2>Mise en place de cinq VLAN qui communiquent entre eux</h2>
             <div class="real-meta">Maquette : <code>E5_Realisation2_Reseau_5_services.pkt</code> · Cisco Packet Tracer 9.0.1</div>
           </div>
         </div>
@@ -281,35 +281,35 @@ Service DHCP : activé (On)</pre>
 techniques, Direction) répartis dans plusieurs bâtiments reliés les uns aux autres. Le système d'information comprend un
 serveur, trois switchs multicouches, un routeur et deux switchs d'accès.</p>
 <p><strong>Acteurs :</strong> le responsable informatique de la mairie, les agents des 5 services, et moi, technicien
-chargé du raccordement et de l'assistance.</p>
-<p><strong>Existant :</strong> un serveur DHCP est déjà en place dans le bâtiment principal (VLAN 2). Les services situés
-dans les autres bâtiments ne sont pas encore raccordés.</p>
+chargé de l'installation.</p>
+<p><strong>Existant :</strong> tous les postes sont dans un même réseau à plat. Tout le monde voit tout le monde, un
+problème sur un poste peut perturber tout le réseau, et il est impossible de séparer les services.</p>
 
 </article><article class="info-card rubrique" id="r2-2">
 <h3><span class="num">02</span>Besoin exprimé</h3>
 
-<p>Raccorder les 5 services au réseau, chacun dans son VLAN (2 à 6), et leur donner un adressage automatique depuis le
-serveur existant. Le responsable demande aussi une <strong>procédure de diagnostic</strong> pour traiter rapidement les
-appels « mon poste n'a pas de réseau ».</p>
+<p>Séparer chaque service dans <strong>son propre VLAN</strong> (VLAN 2 à 6), tout en permettant à
+<strong>tous les services de communiquer entre eux en même temps</strong> : un agent de l'Accueil doit pouvoir joindre
+l'Urbanisme, la Direction ou le serveur, quel que soit le bâtiment.</p>
 <ul class="check-list">
-<li><strong>Contrainte :</strong> garder un seul serveur DHCP, même pour les postes situés quatre équipements plus loin.</li>
+<li><strong>Contrainte :</strong> les services sont raccordés à des équipements différents (trois switchs multicouches et un routeur), reliés en chaîne.</li>
 <li><strong>Contrainte :</strong> le VLAN 6 est raccordé à un routeur qui n'a qu'un seul câble vers son switch.</li>
-<li><strong>Critère de réussite :</strong> chaque portable reçoit une adresse de son VLAN et joint le serveur ; la procédure permet de retrouver une panne en quelques minutes.</li>
+<li><strong>Critère de réussite :</strong> chaque poste peut joindre les postes des quatre autres VLAN et le serveur.</li>
 </ul>
 
 </article><article class="info-card rubrique" id="r2-3">
 <h3><span class="num">03</span>Solution retenue et justifiée</h3>
 
-<p><strong>Solution retenue :</strong> passerelles sur les switchs multicouches (VLAN 2 à 5) et sur une sous-interface
-802.1Q du routeur (VLAN 6), relais <code>ip helper-address</code> vers <code>192.168.2.1</code> sur chaque passerelle,
-et RIPv2 entre les quatre équipements de niveau 3.</p>
+<p><strong>Solution retenue :</strong> un VLAN par service, une passerelle par VLAN (interfaces VLAN sur les switchs
+multicouches pour les VLAN 2 à 5, sous-interface 802.1Q sur Router0 pour le VLAN 6), et le routage dynamique RIPv2 entre
+les quatre équipements de niveau 3 pour que chaque réseau connaisse tous les autres.</p>
 <div class="table-wrap"><table class="data-table">
 <thead><tr><th>Choix</th><th>Justification</th></tr></thead>
 <tbody>
-<tr><td>Garder le serveur DHCP existant</td><td>Pas de nouveau serveur à acheter ; toutes les étendues restent au même endroit.</td></tr>
+<tr><td>Un VLAN par service</td><td>Chaque service est isolé : les diffusions restent dans le VLAN et une panne ne touche qu'un service.</td></tr>
+<tr><td>Switchs multicouches (interfaces VLAN)</td><td>Ils routent entre les VLAN directement, sans passer par un routeur : plus rapide et moins de matériel.</td></tr>
 <tr><td>Sous-interface 802.1Q sur Router0</td><td>Le routeur n'a qu'un câble vers Switch1 : un trunk et une sous-interface suffisent pour porter le VLAN 6.</td></tr>
-<tr><td>RIPv2 plutôt que des routes statiques</td><td>Avec 4 équipements en chaîne, les routes statiques seraient nombreuses et à refaire à chaque ajout.</td></tr>
-<tr><td>Une procédure de diagnostic écrite</td><td>Le chemin vers le serveur traverse plusieurs équipements : une méthode pas à pas évite de chercher au hasard.</td></tr>
+<tr><td>RIPv2 plutôt que des routes statiques</td><td>Avec 4 équipements en chaîne et 5 réseaux, il faudrait écrire et tenir à jour de nombreuses routes statiques ; RIPv2 les apprend tout seul.</td></tr>
 </tbody></table></div>
 
 </article><article class="info-card rubrique" id="r2-4">
@@ -317,13 +317,14 @@ et RIPv2 entre les quatre équipements de niveau 3.</p>
 
 <h4>Étapes</h4>
 <ol class="steps">
-<li>Création des VLAN 2 à 6 et affectation des ports d'accès.</li>
-<li>Passerelles <code>.254</code> sur les switchs multicouches (VLAN 2 à 5) et sur la sous-interface <code>g0/1.6</code> de Router0.</li>
-<li>Liens routés entre les équipements de niveau 3 et trunks vers Switch0 et Switch1.</li>
+<li>Création des VLAN 2 à 6 et affectation des ports d'accès de chaque service.</li>
+<li>Trunks 802.1Q entre Multilayer Switch0 et Switch0, et entre Router0 et Switch1.</li>
+<li>Activation du routage (<code>ip routing</code>) et passerelles <code>.254</code> : interfaces VLAN sur les switchs multicouches, sous-interface <code>g0/1.6</code> sur Router0.</li>
+<li>Liens routés entre les équipements de niveau 3 (<code>no switchport</code>).</li>
 <li>RIPv2 sur les quatre équipements de niveau 3.</li>
-<li>Étendues DHCP des 5 VLAN sur Server0 et relais sur chaque passerelle.</li>
-<li>Tests, puis rédaction de la procédure de diagnostic.</li>
+<li>Tests de communication entre tous les VLAN, puis rédaction de la procédure de diagnostic.</li>
 </ol>
+<p>Les postes gardent leur adressage automatique grâce au serveur déjà en place (<code>192.168.2.1</code>), joint par un relais <code>ip helper-address</code> sur chaque passerelle.</p>
 <h4>Schéma réseau</h4>
 <div class="schema-box">
             <svg class="e6-topology" viewBox="0 0 960 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Topologie complète : 3 switchs multicouches, 1 routeur, 2 switchs, 1 serveur DHCP et 5 portables répartis sur 5 VLAN">
@@ -494,19 +495,22 @@ interface GigabitEthernet0/1
 <div class="table-wrap"><table class="data-table">
 <thead><tr><th>Test</th><th>Commande / action</th><th>Résultat attendu</th></tr></thead>
 <tbody>
-<tr><td>Adressage du poste le plus éloigné</td><td><code>ipconfig</code> sur Laptop4 (VLAN 6)</td><td>Adresse en <code>192.168.6.x</code>, passerelle <code>192.168.6.254</code>.</td></tr>
+<tr><td>Ports dans les bons VLAN</td><td><code>show vlan brief</code> sur Multilayer Switch0</td><td>Fa0/1 dans le VLAN 3 ; VLAN 2 et 3 présents.</td></tr>
+<tr><td>Trunk vers le routeur</td><td><code>show interfaces trunk</code> sur Switch1</td><td>Gi0/1 en mode trunk.</td></tr>
 <tr><td>Routage</td><td><code>show ip route</code> sur Router0</td><td>Routes <code>R</code> (RIPv2) vers <code>192.168.2.0</code> à <code>192.168.5.0</code>.</td></tr>
-<tr><td>Chemin vers le serveur</td><td><code>tracert 192.168.2.1</code> depuis Laptop4</td><td>Passage par <code>192.168.6.254</code>, <code>1.1.3.1</code>, <code>1.1.2.1</code> puis <code>1.1.1.1</code>.</td></tr>
-<tr><td>Communication entre services</td><td><code>ping</code> de Laptop1 (VLAN 3) vers Laptop4 (VLAN 6)</td><td>Réponses reçues.</td></tr>
+<tr><td>Communication VLAN 3 → VLAN 6</td><td><code>ping</code> de Laptop1 vers Laptop4</td><td>Réponses reçues.</td></tr>
+<tr><td>Communication VLAN 2 → VLAN 5</td><td><code>ping</code> de Laptop0 vers Laptop3</td><td>Réponses reçues.</td></tr>
+<tr><td>Communication VLAN 4 → VLAN 2</td><td><code>ping</code> de Laptop2 vers Server0 (<code>192.168.2.1</code>)</td><td>Réponses reçues.</td></tr>
+<tr><td>Chemin entre deux bâtiments</td><td><code>tracert 192.168.2.1</code> depuis Laptop4</td><td>Passage par <code>192.168.6.254</code>, <code>1.1.3.1</code>, <code>1.1.2.1</code> puis <code>1.1.1.1</code>.</td></tr>
 </tbody></table></div>
 
 </article><article class="info-card rubrique" id="r2-6">
 <h3><span class="num">06</span>Documentation produite</h3>
 
-<p>J'ai rédigé une <strong>procédure de diagnostic</strong> pour le technicien qui reçoit un appel « mon poste n'a pas de
-réseau ». Elle suit le chemin de la demande DHCP, du poste jusqu'au serveur, avec à chaque étape la commande à taper, le
+<p>J'ai rédigé une <strong>procédure de diagnostic</strong> pour le technicien qui reçoit un appel « je n'arrive pas à
+joindre un autre service ». Elle suit le chemin entre les deux VLAN, avec à chaque étape la commande à taper, le
 résultat normal et la correction à faire.</p>
-<div class="doc-links"><a class="btn btn-secondary" href="documents/E5_Realisation2_Procedure.pdf" target="_blank" rel="noopener">Ouvrir : Procédure de diagnostic : un poste n&#x27;obtient pas d&#x27;adresse IP (PDF)</a></div>
+<div class="doc-links"><a class="btn btn-secondary" href="documents/E5_Realisation2_Procedure.pdf" target="_blank" rel="noopener">Ouvrir : Procédure de diagnostic : deux services n&#x27;arrivent pas à communiquer (PDF)</a></div>
 </article><article class="info-card rubrique" id="r2-7">
 <h3><span class="num">07</span>Compétences du bloc 1 mobilisées</h3>
 <ul class="comp-list"><li class="on"><span class="mark">✔</span>Gérer le patrimoine informatique</li><li class="on"><span class="mark">✔</span>Répondre aux incidents et aux demandes d&#x27;assistance et d&#x27;évolution</li><li class=""><span class="mark">·</span>Développer la présence en ligne de l&#x27;organisation</li><li class=""><span class="mark">·</span>Travailler en mode projet</li><li class="on"><span class="mark">✔</span>Mettre à disposition des utilisateurs un service informatique</li><li class=""><span class="mark">·</span>Organiser son développement professionnel</li></ul>
