@@ -143,8 +143,7 @@ en Router-on-a-Stick, routage RIPv2 et DHCP centralisé.</p>
 
 <p>Les VLAN 7, 8 et 20 sont routés par les interfaces VLAN des deux switchs multicouches. Les VLAN 9 et 10 sont routés par
 les sous-interfaces 802.1Q de Router0, relié à Switch1 et Switch2 par des trunks. Les trois équipements de niveau 3
-échangent leurs routes en RIPv2. Chaque passerelle relaie les demandes DHCP vers Server0. Un sniffer placé entre
-Multilayer Switch1 et Laptop3 permet d'observer le trafic du VLAN 20.</p>
+échangent leurs routes en RIPv2. Chaque passerelle relaie les demandes DHCP vers Server0.</p>
 <div class="table-wrap"><table class="data-table">
 <thead><tr><th>Ressource</th><th>Modèle / version</th><th>Rôle</th></tr></thead>
 <tbody>
@@ -155,7 +154,6 @@ Multilayer Switch1 et Laptop3 permet d'observer le trafic du VLAN 20.</p>
 <tr><td>1 serveur</td><td>Server-PT</td><td>Service DHCP (5 étendues)</td></tr>
 <tr><td>1 borne Wi-Fi</td><td>AccessPoint-PT</td><td>Accès sans fil du VLAN 20</td></tr>
 <tr><td>Postes clients</td><td>PC-PT, 4 Laptop-PT, TabletPC-PT</td><td>Tests de connectivité</td></tr>
-<tr><td>Outil d'analyse</td><td>Sniffer (Packet Tracer)</td><td>Capture du trafic de Laptop3</td></tr>
 </tbody></table></div>
 
 </article><article class="info-card rubrique" id="e6-4">
@@ -190,7 +188,7 @@ router rip
 interface FastEthernet0/1
  switchport mode access
  switchport access vlan 8
-! Borne Wi-Fi et sniffer dans le VLAN 20
+! Borne Wi-Fi et poste Laptop3 dans le VLAN 20
 interface range FastEthernet0/11 - 12
  switchport mode access
  switchport access vlan 20
@@ -278,11 +276,10 @@ interface GigabitEthernet0/2
 <tr><td>Routage</td><td><code>show ip route</code> sur Router0</td><td>Routes <code>R</code> vers <code>192.168.7.0</code>, <code>.8.0</code> et <code>.20.0</code> : conforme.</td><td>E6_3</td></tr>
 <tr><td>DHCP</td><td><code>ipconfig</code> sur Laptop1 et Tablet PC0</td><td><code>192.168.9.10</code> et <code>192.168.20.11</code> : conforme.</td><td>E6_4a / E6_4b</td></tr>
 <tr><td>Communication entre VLAN</td><td><code>ping 192.168.7.10</code> (PC0) depuis Laptop2 (VLAN 10)</td><td>3 réponses sur 4 (1er paquet perdu pendant l'ARP) : conforme.</td><td>E6_5</td></tr>
-<tr><td>Observation du trafic</td><td>Sniffer0, onglet GUI, pendant un ping de Laptop3</td><td>Paquets ARP puis ICMP capturés et détaillés : conforme.</td><td>E6_6</td></tr>
 </tbody></table></div>
 <p>Tous les tests ont été réalisés dans Packet Tracer le 01/01/2027. Résultat : <strong>conforme</strong> pour chaque test.</p>
 <h4>Captures commentées</h4>
-<figure class="capture" style="margin:1.2em 0;break-inside:avoid;page-break-inside:avoid"><img src="assets/captures/E6_1.jpg" alt="Sur Router0, les deux sous-interfaces (une par VLAN, router-on-a-stick) et le lien vers le switch de niveau 3 sont actifs." style="max-width:100%;width:380px;border:1px solid #ccc;border-radius:6px;display:block"><figcaption style="font-size:.9em;margin-top:.4em"><strong>E6 1</strong> — Sur Router0, les deux sous-interfaces (une par VLAN, router-on-a-stick) et le lien vers le switch de niveau 3 sont actifs.</figcaption></figure><figure class="capture" style="margin:1.2em 0;break-inside:avoid;page-break-inside:avoid"><img src="assets/captures/E6_2.jpg" alt="Switch1 transporte les VLAN 9 et 10 sur ses deux trunks : vers Router0 (Gi0/1) et vers Switch2 (Gi0/2)." style="max-width:100%;width:380px;border:1px solid #ccc;border-radius:6px;display:block"><figcaption style="font-size:.9em;margin-top:.4em"><strong>E6 2</strong> — Switch1 transporte les VLAN 9 et 10 sur ses deux trunks : vers Router0 (Gi0/1) et vers Switch2 (Gi0/2).</figcaption></figure><figure class="capture" style="margin:1.2em 0;break-inside:avoid;page-break-inside:avoid"><img src="assets/captures/E6_3.jpg" alt="Router0 a appris par RIPv2 les réseaux des VLAN 7, 8 et 20 situés derrière les switchs de niveau 3." style="max-width:100%;width:380px;border:1px solid #ccc;border-radius:6px;display:block"><figcaption style="font-size:.9em;margin-top:.4em"><strong>E6 3</strong> — Router0 a appris par RIPv2 les réseaux des VLAN 7, 8 et 20 situés derrière les switchs de niveau 3.</figcaption></figure><figure class="capture" style="margin:1.2em 0;break-inside:avoid;page-break-inside:avoid"><img src="assets/captures/E6_4a.jpg" alt="Laptop1 (VLAN 9) reçoit une adresse du serveur DHCP 192.168.7.1, situé dans le VLAN 7." style="max-width:100%;width:380px;border:1px solid #ccc;border-radius:6px;display:block"><figcaption style="font-size:.9em;margin-top:.4em"><strong>E6 4a</strong> — Laptop1 (VLAN 9) reçoit une adresse du serveur DHCP 192.168.7.1, situé dans le VLAN 7.</figcaption></figure><figure class="capture" style="margin:1.2em 0;break-inside:avoid;page-break-inside:avoid"><img src="assets/captures/E6_4b.jpg" alt="La tablette, connectée en Wi-Fi, reçoit une adresse du VLAN 20." style="max-width:100%;width:380px;border:1px solid #ccc;border-radius:6px;display:block"><figcaption style="font-size:.9em;margin-top:.4em"><strong>E6 4b</strong> — La tablette, connectée en Wi-Fi, reçoit une adresse du VLAN 20.</figcaption></figure><figure class="capture" style="margin:1.2em 0;break-inside:avoid;page-break-inside:avoid"><img src="assets/captures/E6_5.jpg" alt="Laptop2 (VLAN 10, derrière le routeur) joint PC0 (VLAN 7, derrière les switchs de niveau 3) : les deux méthodes de routage inter-VLAN communiquent." style="max-width:100%;width:380px;border:1px solid #ccc;border-radius:6px;display:block"><figcaption style="font-size:.9em;margin-top:.4em"><strong>E6 5</strong> — Laptop2 (VLAN 10, derrière le routeur) joint PC0 (VLAN 7, derrière les switchs de niveau 3) : les deux méthodes de routage inter-VLAN communiquent.</figcaption></figure><figure class="capture" style="margin:1.2em 0;break-inside:avoid;page-break-inside:avoid"><img src="assets/captures/E6_6.jpg" alt="Le sniffer a capturé la requête ARP puis les paquets ICMP du ping ; le détail d'une trame (Ethernet, IP) est affiché à droite." style="max-width:100%;width:380px;border:1px solid #ccc;border-radius:6px;display:block"><figcaption style="font-size:.9em;margin-top:.4em"><strong>E6 6</strong> — Le sniffer a capturé la requête ARP puis les paquets ICMP du ping ; le détail d'une trame (Ethernet, IP) est affiché à droite.</figcaption></figure>
+
 </article><article class="info-card rubrique" id="e6-6">
 <h3><span class="num">06</span>Compétences mises en œuvre (bloc 2)</h3>
 <ul class="comp-list"><li class="on"><span class="mark">✔</span>Concevoir une solution d&#x27;infrastructure réseau</li><li class="on"><span class="mark">✔</span>Installer, tester et déployer une solution d&#x27;infrastructure réseau</li><li class="on"><span class="mark">✔</span>Exploiter, dépanner et superviser une solution d&#x27;infrastructure réseau</li></ul>
