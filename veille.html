@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Veille technologique · Mateo Araujo · Portfolio BTS SIO SISR</title>
-  <meta name="description" content="Portfolio BTS SIO option SISR de Mateo Araujo (INSTA CFA Paris) regroupant l'ensemble des 26 maquettes Cisco Packet Tracer, la mission E5 DHCP, la veille technologique IA & cybersécurité et les certifications Cisco." />
+  <meta name="description" content="Veille technologique de Mateo Araujo : l'intelligence artificielle et la détection des cyberattaques." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar" id="top">
     <div class="container topbar-inner">
-      <a href="index.html" class="brand" aria-label="Accueil">
+      <a href="index.html" class="brand" aria-label="Présentation">
         <span class="brand-mark">MA</span>
         <span class="brand-text">
           <strong>Mateo Araujo</strong>
@@ -19,13 +19,11 @@
       </a>
 
       <nav class="nav" id="mainNav" aria-label="Navigation principale">
-        <a href="index.html">Accueil</a>
-        <a href="parcours.html">Parcours</a>
-        <a href="maquettes.html">Maquettes Cisco</a>
-        <a href="e5.html">Épreuve E5</a>
+        <a href="index.html">Présentation</a>
+        <a href="synthese.html">Tableau de synthèse</a>
+        <a href="e5.html">Réalisations E5</a>
         <a href="veille.html" class="active" aria-current="page">Veille</a>
-        <a href="e6.html">Épreuve E6</a>
-        <a href="certifications.html">Certifications</a>
+        <a href="e6.html">Réalisation E6</a>
       </nav>
 
       <div class="topbar-actions">
@@ -40,138 +38,75 @@
     </div>
   </header>
 
-
   <main>
-    <!-- VEILLE & CERTIF -->
-    <section class="section section-alt" id="veille">
+
+    <section class="section" id="veille">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">Veille technologique</span>
-          <h2>Intelligence artificielle et cybersécurité</h2>
+          <span class="section-tag">Veille technologique · évaluée à l'épreuve E5</span>
+          <h2>L'intelligence artificielle et la détection des cyberattaques</h2>
         </div>
+        <div class="doc-links" style="margin-bottom:1.2rem">
+          <a class="btn btn-primary" href="documents/Veille_technologique.pdf" target="_blank" rel="noopener">Ma veille complète (PDF)</a>
+        </div>
+        <nav class="rub-nav" aria-label="Rubriques"><a href="#v-sujet">1. Le sujet</a><a href="#v-methode">2. La méthode</a><a href="#v-synth">3. Mes synthèses</a><a href="#v-bilan">4. Ce que j'ai appris</a></nav>
+        <article class="info-card rubrique" id="v-sujet"><h3><span class="num">01</span>Le sujet et pourquoi je l'ai choisi</h3>
+<p><strong>Sujet :</strong> comment l'intelligence artificielle change la détection et la prévention des cyberattaques.</p>
+<p><strong>Pourquoi ce sujet :</strong></p>
+<ul class="check-list">
+<li><strong>Pour le métier :</strong> un technicien SISR surveille des équipements et des journaux ; les outils de sécurité
+qui intègrent de l'IA arrivent dans les entreprises, même petites.</li>
+<li><strong>Pour l'actualité :</strong> l'ANSSI, le CERT-FR et Microsoft ont tous publié sur ce sujet en 2025 et 2026.</li>
+<li><strong>Pour moi :</strong> je découvre la cybersécurité avec ma certification Cisco et je veux comprendre ce que l'IA
+change pour un administrateur réseau.</li>
+</ul>
+</article>
+        <article class="info-card rubrique" id="v-methode"><h3><span class="num">02</span>Ma méthode de veille</h3>
+          <h4>Mes sources (officielles, éditeur, presse spécialisée)</h4>
+          <div class="table-wrap"><table class="data-table"><thead><tr><th>Source</th><th>Type</th><th>Document consulté</th><th>Date</th></tr></thead><tbody><tr><td><strong>ANSSI (cyber.gouv.fr)</strong></td><td>Site officiel</td><td><a href="https://cyber.gouv.fr/nous-connaitre/publications/etude-de-marche/etude-de-marche-ia/" target="_blank" rel="noopener">Étude de marché : l&#x27;IA au service de la détection et de la réponse à incident</a></td><td><code>17/07/2025</code></td></tr><tr><td><strong>CERT-FR (ANSSI)</strong></td><td>Site officiel</td><td><a href="https://www.cert.ssi.gouv.fr/uploads/CERTFR-2026-CTI-001.pdf" target="_blank" rel="noopener">L&#x27;IA générative face aux attaques informatiques, synthèse de la menace (CERTFR-2026-CTI-001)</a></td><td><code>04/02/2026</code></td></tr><tr><td><strong>Microsoft</strong></td><td>Éditeur</td><td><a href="https://microsoft.com/en-us/security/blog/2026/10/01/insights-from-the-2026-microsoft-digital-defense-report" target="_blank" rel="noopener">Insights from the 2026 Microsoft Digital Defense Report</a></td><td><code>01/10/2026</code></td></tr><tr><td><strong>ANSSI (cyber.gouv.fr)</strong></td><td>Site officiel</td><td><a href="https://cyber.gouv.fr/actualites/retour-sur-la-journee-evaluation-securite-ia-de-linesia/" target="_blank" rel="noopener">Retour sur la journée sur l&#x27;évaluation et la sécurité de l&#x27;IA organisée par l&#x27;INESIA</a></td><td><code>07/12/2026</code></td></tr><tr><td><strong>Next</strong></td><td>Presse spécialisée</td><td><a href="https://next.ink/273814/inesia-des-agents-ia-permettent-des-attaques-pour-des-prix-modiques/" target="_blank" rel="noopener">INESIA : des agents IA permettent des attaques pour des prix modiques</a></td><td><code>14/12/2026</code></td></tr><tr><td><strong>Banque des Territoires (Localtis)</strong></td><td>Presse spécialisée</td><td><a href="https://www.banquedesterritoires.fr/lia-facilite-les-cyberattaques-sans-en-inventer-de-nouvelles-selon-linesia" target="_blank" rel="noopener">L&#x27;IA facilite les cyberattaques sans en inventer de nouvelles, selon l&#x27;Inesia</a></td><td><code>12/2026</code></td></tr></tbody></table></div>
+          <h4>Collecte, fréquence et archivage</h4>
+<ul class="check-list">
+<li><strong>Outils de collecte :</strong> un lecteur de flux RSS (Feedly) abonné aux actualités de l'ANSSI, du CERT-FR et de
+Next, et une alerte Google sur les mots « IA cybersécurité ».</li>
+<li><strong>Fréquence :</strong> 20 minutes deux fois par semaine (mardi et vendredi).</li>
+<li><strong>Vérification :</strong> pour chaque article, je note l'auteur, la date et je privilégie la source officielle
+(rapport de l'ANSSI plutôt que l'article qui en parle).</li>
+<li><strong>Tri et archivage :</strong> un dossier par mois dans mon espace de stockage, un fichier de notes par article
+(date, source, résumé, intérêt), et un classement par thème : menaces, outils de détection, recommandations.</li>
+</ul>
 
-        <article class="info-card veille-card">
-          <div class="info-card-head">
-            <span class="badge badge-cyan">Veille technologique · 16/11/2026</span>
-          </div>
-          <h3>Comment l'intelligence artificielle peut-elle détecter et prévenir les cyberattaques ?</h3>
-          <p>
-            <strong>Objectif :</strong> comprendre comment l'IA peut aider une entreprise à repérer plus tôt une
-            activité suspecte et à réagir avant que les dégâts deviennent importants.
-          </p>
-          <div class="tag-row veille-tags">
-            <span class="chip">Détection d'anomalies</span>
-            <span class="chip">Apprentissage automatique</span>
-            <span class="chip">SIEM</span>
-            <span class="chip">SOC</span>
-            <span class="chip">Détection de menaces</span>
-            <span class="chip">Réponse à incident</span>
-          </div>
-
-          <div class="e5-checks-grid veille-grid">
-            <div>
-              <h4>1. Comment l'IA détecte-t-elle une attaque ?</h4>
-              <p>
-                Les outils de sécurité analysent de grandes quantités d'informations : connexions, journaux des
-                serveurs, courriels et trafic réseau. En apprenant les habitudes normales, l'IA peut signaler une
-                anomalie (connexion inhabituelle, nombreuses tentatives de connexion, transfert de données anormal)
-                et rapprocher plusieurs alertes pour aider l'administrateur à comprendre ce qui se passe.
-              </p>
-            </div>
-            <div>
-              <h4>2. Comment peut-elle prévenir ou limiter les attaques ?</h4>
-              <ul class="check-list">
-                <li>Repérer plus vite des failles ou des comportements suspects, pour que l'équipe informatique agisse avant qu'ils soient exploités.</li>
-                <li>Trier les alertes et accélérer l'analyse d'un incident. Certaines actions peuvent être automatisées (bloquer une connexion, isoler un poste), mais la décision reste contrôlée par l'équipe informatique.</li>
-              </ul>
-            </div>
-            <div>
-              <h4>3. Les limites et les risques à connaître</h4>
-              <ul class="check-list">
-                <li><strong>Pas infaillible :</strong> fausses alertes, attaques nouvelles non reconnues.</li>
-                <li><strong>Utilisée aussi par les attaquants :</strong> hameçonnage plus crédible, programmes malveillants.</li>
-                <li><strong>Les bases restent indispensables :</strong> vérification humaine, protection des données, mises à jour, mots de passe solides, MFA et sauvegardes.</li>
-              </ul>
-            </div>
-            <div>
-              <h4>4. Actualités récentes et analyse</h4>
-              <div class="qa-list">
-                <div class="qa-item">
-                  <strong>ANSSI · étude publiée le 17/07/2025</strong>
-                  <span>48 entreprises de cybersécurité consultées sur l'IA pour la détection et la réponse aux incidents : les outils existent déjà, mais il faut choisir une solution adaptée aux besoins de l'organisation.</span>
-                </div>
-                <div class="qa-item">
-                  <strong>ANSSI · 04/02/2026</strong>
-                  <span>L'IA générative aide aussi les attaquants à préparer des messages de manipulation et des logiciels malveillants : c'est à la fois une aide pour les défenseurs et un nouvel outil pour les cybercriminels.</span>
-                </div>
-                <div class="qa-item">
-                  <strong>Microsoft · 01/10/2026</strong>
-                  <span>L'IA aide les équipes de sécurité à relier plus vite les alertes et à enquêter en continu : pour un administrateur, cela renforce l'intérêt de centraliser et surveiller les journaux des équipements.</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <p class="e5-honest-note">
-            <strong>À retenir pour un administrateur SISR :</strong> l'IA est un outil d'aide à la surveillance et à la
-            réponse aux incidents. Elle ne remplace ni les pare-feu, ni les mises à jour, ni les sauvegardes, ni le
-            jugement de l'administrateur.
-          </p>
-
-          <h4 class="veille-sources-title">Sources consultées</h4>
-          <ul class="source-list">
-            <li><strong>ANSSI</strong> — <a href="https://cyber.gouv.fr/nous-connaitre/publications/etude-de-marche/etude-de-marche-ia/" target="_blank" rel="noopener"><em>Étude de marché : l'IA au service de la détection et de la réponse à incident</em></a> (17 juil. 2025)</li>
-            <li><strong>Microsoft</strong> — <em>Digital Defense Report 2026</em> (1er oct. 2026)</li>
-            <li><strong>ANSSI</strong> — <a href="https://cyber.gouv.fr/actualites/synthese-de-la-menace-sur-lia-generative-face-aux-attaques-informatiques/" target="_blank" rel="noopener"><em>Synthèse de la menace sur l'IA générative face aux attaques informatiques</em></a> (4 fév. 2026)</li>
-            <li><strong>Cybermalveillance.gouv.fr</strong> — <em>Utiliser l'IA : conseils pour les particuliers et les professionnels</em> (mis à jour le 5 oct. 2026)</li>
-          </ul>
-          <div class="doc-links">
-            <a class="btn btn-secondary" href="./documents/Veille%20technologique%20%C3%A9preuve%20E5.docx" download>Télécharger la veille (.docx)</a>
-          </div>
         </article>
-
+        <div class="rubrique" id="v-synth"><h3 style="margin:1.6rem 0 0.8rem"><span class="num" style="color:var(--accent);font-family:var(--font-mono)">03</span>&nbsp; Mes synthèses</h3>
+          <div class="veille-synth"><article class="info-card">
+<h4>ANSSI · Étude de marché sur l&#x27;IA pour la détection et la réponse à incident</h4>
+<dl><dt>Date</dt><dd>17/07/2025</dd><dt>Résumé</dt><dd>L&#x27;ANSSI a interrogé 48 entreprises de cybersécurité sur l&#x27;usage de l&#x27;IA pour détecter les attaques et y répondre. Les outils existent déjà, mais il faut choisir une solution adaptée aux besoins de l&#x27;organisation.</dd><dt>Intérêt pour un technicien</dt><dd>Avant de proposer un outil « avec IA », il faut d&#x27;abord savoir quels journaux on collecte et ce qu&#x27;on veut surveiller.</dd></dl>
+</article><article class="info-card">
+<h4>CERT-FR · L&#x27;IA générative face aux attaques informatiques</h4>
+<dl><dt>Date</dt><dd>04/02/2026</dd><dt>Résumé</dt><dd>Les attaquants utilisent l&#x27;IA générative pour préparer des messages d&#x27;hameçonnage ou du code malveillant, mais elle a des limites techniques. L&#x27;ANSSI indique ne pas avoir connaissance de cyberattaques menées contre des acteurs français à l&#x27;aide de l&#x27;IA à la date du rapport. Les systèmes d&#x27;IA peuvent eux-mêmes devenir des cibles.</dd><dt>Intérêt pour un technicien</dt><dd>Les bases restent les mêmes : mises à jour, mots de passe solides, MFA et sensibilisation des utilisateurs à l&#x27;hameçonnage.</dd></dl>
+</article><article class="info-card">
+<h4>Microsoft · Digital Defense Report 2026</h4>
+<dl><dt>Date</dt><dd>01/10/2026</dd><dt>Résumé</dt><dd>Le rapport couvre la période de juillet 2025 à juin 2026. Il montre que l&#x27;IA accélère à la fois les attaques et la défense, que les identités (comptes) sont une porte d&#x27;entrée majeure, et que les administrations sont devenues le secteur le plus visé (27 % de l&#x27;activité observée).</dd><dt>Intérêt pour un technicien</dt><dd>Protéger les comptes (MFA, droits limités) et centraliser les journaux des équipements sont des priorités concrètes pour un technicien.</dd></dl>
+</article><article class="info-card">
+<h4>ANSSI / INESIA · Premiers rapports sur l&#x27;IA et les cyberattaques</h4>
+<dl><dt>Date</dt><dd>07/12/2026</dd><dt>Résumé</dt><dd>L&#x27;INESIA (ANSSI, Inria, PEReN) a publié ses premiers rapports techniques. L&#x27;IA réduit l&#x27;expertise nécessaire pour certaines attaques, mais la présence d&#x27;un expert humain reste décisive pour les mener à bien.</dd><dt>Intérêt pour un technicien</dt><dd>L&#x27;IA ne remplace pas l&#x27;administrateur : elle l&#x27;aide à trier les alertes, mais c&#x27;est lui qui vérifie et décide.</dd></dl>
+</article></div>
+        </div>
+        <article class="info-card rubrique" id="v-bilan"><h3><span class="num">04</span>Ce que ma veille m'a appris</h3>
+<p>Ma veille m'a appris que l'IA est surtout un <strong>outil d'aide</strong> : elle trie les alertes et accélère
+l'analyse, mais elle ne remplace ni les bonnes pratiques (mises à jour, sauvegardes, pare-feu, MFA), ni le jugement de
+l'administrateur. Elle sert aussi aux attaquants, ce qui rend la sensibilisation des utilisateurs encore plus importante.</p>
+</article>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div>
-        <strong>Mateo Araujo</strong> · BTS SIO option SISR · INSTA CFA Paris
-      </div>
-      <div class="footer-meta">
-        26 maquettes Cisco uniques (24 <code>.pkt</code> + 2 <code>.pka</code>) · 16 topologies documentées · Décembre 2026
-      </div>
+      <div><strong>Mateo Araujo</strong> · BTS SIO option SISR · INSTA CFA Paris</div>
+      <div class="footer-meta">Portfolio · 1<sup>re</sup> année · Mis à jour en janvier 2027</div>
     </div>
   </footer>
 
-  <!-- MODAL DETAIL MAQUETTE -->
-  <div class="modal-backdrop hidden" id="maquetteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <div class="modal-header">
-        <div>
-          <div class="modal-badges" id="modalBadges"></div>
-          <h2 id="modalTitle">Titre de la maquette</h2>
-          <p class="modal-sub" id="modalSub"></p>
-        </div>
-        <button type="button" class="icon-btn modal-close" id="modalClose" aria-label="Fermer">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-    </div>
-  </div>
-
-  <!-- LIGHTBOX IMAGES E5 -->
-  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu de l'image">
-    <button type="button" class="icon-btn lightbox-close" id="lightboxClose" aria-label="Fermer">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-    </button>
-    <img id="lightboxImg" src="" alt="" />
-    <p id="lightboxCaption"></p>
-  </div>
-
-  <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

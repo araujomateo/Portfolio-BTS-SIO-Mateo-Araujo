@@ -1,14 +1,13 @@
 # Portfolio BTS SIO SISR — Mateo Araujo
 
-Portfolio de l'option SISR du BTS SIO (INSTA CFA Paris) : maquettes Cisco Packet Tracer, situations professionnelles E5 et E6, veille technologique et certifications Cisco.
+Portfolio de 1re année du BTS SIO option SISR (INSTA CFA Paris).
 
-## Contenu
+- `index.html` : présentation
+- `synthese.html` : tableau de synthèse des réalisations
+- `e5.html` : deux réalisations E5 (support et mise à disposition de services)
+- `veille.html` : veille technologique
+- `e6.html` : réalisation E6 (administration des systèmes et des réseaux)
+- `documents/` : fiches de réalisation, documentation produite, veille, CV et certificats (PDF)
+- `maquettes/` : maquettes Cisco Packet Tracer des réalisations
 
-- `index.html`, `styles.css`, `app.js`, `data.js` : le site (HTML, CSS et JavaScript, sans dépendance)
-- `documents/` : fiches de réalisation (E5, E6), CV, veille technologique et certificats
-- `maquettes/` : fichiers Cisco Packet Tracer (`.pkt`, `.pka`)
-- `assets/` : images
-
-## Voir le site
-
-Ouvrir `index.html` dans un navigateur, ou activer GitHub Pages sur la branche principale (dossier racine).
+Site en ligne : https://araujomateo.github.io/Portfolio-BTS-SIO-Mateo-Araujo/
